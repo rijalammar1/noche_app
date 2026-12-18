@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
   static const bg = Color(0xFF0A090E);
@@ -15,6 +15,12 @@ abstract final class AppColors {
   static const danger = Color(0xFFE5484D); // reserved / destructive
 }
 
+/// Tight corners + hairlines read like a printed club flyer, not a template.
+abstract final class AppRadius {
+  static const sm = 6.0;
+  static const md = 10.0;
+}
+
 /// Bottom padding so scroll content clears the floating nav bar.
 const double kNavClearance = 96;
 
@@ -22,14 +28,19 @@ extension ColorOpacity on Color {
   Color o(double opacity) => withAlpha((opacity.clamp(0.0, 1.0) * 255).round());
 }
 
+/// Three voices, one job each:
+/// - display: Big Shoulders Display, condensed poster headlines and numerals
+/// - body:    Instrument Sans, readable UI copy
+/// - label:   DM Mono, tracked uppercase metadata (ticket / set-time feel)
 abstract final class AppText {
   static TextStyle display(double size, {Color color = AppColors.text}) =>
-      GoogleFonts.cormorantGaramond(
-        fontSize: size,
-        fontWeight: FontWeight.w600,
-        height: 1.05,
+      GoogleFonts.bigShouldersDisplay(
+        fontSize:
+            size * 1.2, // condensed faces need more size for the same presence
+        fontWeight: FontWeight.w800,
+        height: 0.95,
+        letterSpacing: -0.2,
         color: color,
-        letterSpacing: -0.4,
       );
 
   static TextStyle body({
@@ -37,7 +48,7 @@ abstract final class AppText {
     FontWeight weight = FontWeight.w400,
     Color color = AppColors.text,
     double height = 1.4,
-  }) => GoogleFonts.inter(
+  }) => GoogleFonts.instrumentSans(
     fontSize: size,
     fontWeight: weight,
     color: color,
@@ -45,10 +56,10 @@ abstract final class AppText {
   );
 
   static TextStyle label({Color color = AppColors.textDim, double size = 11}) =>
-      GoogleFonts.inter(
+      GoogleFonts.dmMono(
         fontSize: size,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 1.6,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 1.4,
         color: color,
       );
 }
@@ -64,7 +75,7 @@ ThemeData buildTheme() {
       error: AppColors.danger,
     ),
     textTheme: base.textTheme.apply(
-      fontFamily: GoogleFonts.inter().fontFamily,
+      fontFamily: GoogleFonts.instrumentSans().fontFamily,
       bodyColor: AppColors.text,
       displayColor: AppColors.text,
     ),
@@ -75,7 +86,9 @@ ThemeData buildTheme() {
       behavior: SnackBarBehavior.floating,
       backgroundColor: AppColors.surfaceHigh,
       contentTextStyle: AppText.body(size: 13.5),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: AppColors.surface,
@@ -83,7 +96,7 @@ ThemeData buildTheme() {
       showDragHandle: true,
       dragHandleColor: Color(0x33FFFFFF),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
     ),
   );
