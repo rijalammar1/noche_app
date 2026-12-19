@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nocturne/core/theme/app_theme.dart';
 import 'package:nocturne/core/widgets/widgets.dart';
 import 'package:nocturne/data/models/venue_table.dart';
@@ -62,10 +62,21 @@ class VenueViewer extends StatefulWidget {
 
 class _VenueViewerState extends State<VenueViewer>
     with SingleTickerProviderStateMixin {
+  /// Seconds of slow easing at the start, so the camera visibly flies in.
+  static const _flyInSeconds = 1.6;
+
   late final VenueScene _scene = VenueScene(widget.tables);
   late final SceneRenderer _renderer = SceneRenderer(_scene);
-  final OrbitCamera _cam = _presets['Overview']!.clone();
+
+  // Starts high and far, then eases down to the Overview preset (the goal).
+  final OrbitCamera _cam = OrbitCamera(
+    yaw: -0.7,
+    pitch: 1.35,
+    distance: 62,
+    target: const Vec3(0, 0, 4),
+  );
   final OrbitCamera _goal = _presets['Overview']!.clone();
+
   late final Ticker _ticker;
   final ValueNotifier<int> _frame = ValueNotifier<int>(0);
   Duration _last = Duration.zero;
@@ -106,7 +117,8 @@ class _VenueViewerState extends State<VenueViewer>
     final dt = math.min(0.05, (elapsed - _last).inMicroseconds / 1e6);
     _last = elapsed;
     _time = elapsed.inMicroseconds / 1e6;
-    final k = 1 - math.exp(-dt * 8);
+    // Slow arrival during the fly-in, then snappy for gestures and presets.
+    final k = 1 - math.exp(-dt * (_time < _flyInSeconds ? 2.6 : 8));
     _cam.yaw += (_goal.yaw - _cam.yaw) * k;
     _cam.pitch += (_goal.pitch - _cam.pitch) * k;
     _cam.distance += (_goal.distance - _cam.distance) * k;
@@ -335,6 +347,7 @@ class _CamChip extends StatelessWidget {
   final String label;
   final bool active;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) => PressScale(
     onTap: onTap,
@@ -362,6 +375,7 @@ class _LegendDot extends StatelessWidget {
   const _LegendDot(this.state, this.label);
   final TableState state;
   final String label;
+
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
@@ -393,6 +407,7 @@ class _LiveBadgeState extends State<_LiveBadge>
     vsync: this,
     duration: const Duration(milliseconds: 1200),
   )..repeat(reverse: true);
+
   @override
   void dispose() {
     _c.dispose();
