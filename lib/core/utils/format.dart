@@ -1,10 +1,24 @@
-const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 String monthName(DateTime d) => _months[d.month - 1];
 String dayName(DateTime d) => _days[d.weekday - 1];
 String dateLabel(DateTime d) => '${dayName(d)} ${d.day} ${monthName(d)}';
-bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
+bool sameDay(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
 String relativeDay(DateTime d) {
@@ -28,7 +42,9 @@ String money(int v) {
 String moneyCompact(int v) {
   if (v >= 1000000) {
     final m = v / 1000000;
-    final t = m == m.roundToDouble() ? m.round().toString() : m.toStringAsFixed(1).replaceAll('.', ',');
+    final t = m == m.roundToDouble()
+        ? m.round().toString()
+        : m.toStringAsFixed(1).replaceAll('.', ',');
     return 'Rp $t jt';
   }
   if (v >= 1000) return 'Rp ${(v / 1000).round()} rb';

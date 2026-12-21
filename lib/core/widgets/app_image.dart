@@ -33,33 +33,41 @@ class AppImage extends StatelessWidget {
     final fallback = VenueArt(color: color, seed: seed, fade: scrim);
     final src = url;
     if (src == null) return fallback;
-    return Stack(fit: StackFit.expand, children: [
-      fallback,
-      Image.network(
-        src,
-        fit: fit,
-        alignment: alignment,
-        cacheWidth: cacheWidth,
-        gaplessPlayback: true,
-        frameBuilder: (context, child, frame, sync) => AnimatedOpacity(
-          opacity: frame == null ? 0 : 1,
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeOut,
-          child: child,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        fallback,
+        Image.network(
+          src,
+          fit: fit,
+          alignment: alignment,
+          cacheWidth: cacheWidth,
+          gaplessPlayback: true,
+          frameBuilder: (context, child, frame, sync) => AnimatedOpacity(
+            opacity: frame == null ? 0 : 1,
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeOut,
+            child: child,
+          ),
+          errorBuilder: (_, _, _) =>
+              const SizedBox.shrink(), // fallback art stays visible
         ),
-        errorBuilder: (_, _, _) => const SizedBox.shrink(), // fallback art stays visible
-      ),
-      if (scrim)
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [AppColors.bg.o(0.30), AppColors.bg.o(0.10), AppColors.bg.o(0.92)],
-              stops: const [0, 0.4, 1],
+        if (scrim)
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  AppColors.bg.o(0.30),
+                  AppColors.bg.o(0.10),
+                  AppColors.bg.o(0.92),
+                ],
+                stops: const [0, 0.4, 1],
+              ),
             ),
           ),
-        ),
-    ]);
+      ],
+    );
   }
 }
