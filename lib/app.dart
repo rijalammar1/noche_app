@@ -9,12 +9,12 @@ class NocturneApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppScope(
-        deps: deps,
-        child: MaterialApp(
-          title: 'Nocturne',
-          debugShowCheckedModeBanner: false,
-          theme: buildTheme(),
-          home: const HomeShell(),
-        ),
-      );
+    deps: deps,
+    child: MaterialApp(
+      title: 'Nocturne',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      home: const HomeShell(),
+    ),
+  );
 }

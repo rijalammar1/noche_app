@@ -10,23 +10,24 @@ enum ServingTime { onArrival, plus30, plus60, plus120 }
 
 extension ServingTimeX on ServingTime {
   int get minutes => switch (this) {
-        ServingTime.onArrival => 0,
-        ServingTime.plus30 => 30,
-        ServingTime.plus60 => 60,
-        ServingTime.plus120 => 120,
-      };
+    ServingTime.onArrival => 0,
+    ServingTime.plus30 => 30,
+    ServingTime.plus60 => 60,
+    ServingTime.plus120 => 120,
+  };
   String get label => switch (this) {
-        ServingTime.onArrival => 'On arrival',
-        ServingTime.plus30 => '+30 min',
-        ServingTime.plus60 => '+1 hr',
-        ServingTime.plus120 => '+2 hr',
-      };
+    ServingTime.onArrival => 'On arrival',
+    ServingTime.plus30 => '+30 min',
+    ServingTime.plus60 => '+1 hr',
+    ServingTime.plus120 => '+2 hr',
+  };
   String clock(String start) => addMinutes(start, minutes);
 }
 
 /// All state for one in-progress reservation.
 class BookingDraft extends ChangeNotifier {
-  BookingDraft({required this.club, DateTime? date}) : _date = dateOnly(date ?? DateTime.now());
+  BookingDraft({required this.club, DateTime? date})
+    : _date = dateOnly(date ?? DateTime.now());
   final Club club;
   DateTime _date;
   String _time = '22:00';
@@ -44,7 +45,8 @@ class BookingDraft extends ChangeNotifier {
   ServingTime get drinksServing => _drinks;
   ServingTime get foodServing => _food;
   Promotion? get promo => _promo;
-  VenueTable? get table => _tableId == null ? null : club.tables.firstWhere((t) => t.id == _tableId);
+  VenueTable? get table =>
+      _tableId == null ? null : club.tables.firstWhere((t) => t.id == _tableId);
 
   void setDate(DateTime d) {
     _date = dateOnly(d);
@@ -102,9 +104,16 @@ class BookingDraft extends ChangeNotifier {
   }
 
   List<OrderLine> get lines => [
-        for (final m in club.orderables)
-          if (qty(m.id) > 0) OrderLine(id: m.id, name: m.name, qty: qty(m.id), unitPrice: m.price, isFood: m.isFood)
-      ];
+    for (final m in club.orderables)
+      if (qty(m.id) > 0)
+        OrderLine(
+          id: m.id,
+          name: m.name,
+          qty: qty(m.id),
+          unitPrice: m.price,
+          isFood: m.isFood,
+        ),
+  ];
   int get itemCount => lines.fold(0, (s, l) => s + l.qty);
   int get subtotal => lines.fold(0, (s, l) => s + l.total);
   bool get hasDrinks => lines.any((l) => !l.isFood);

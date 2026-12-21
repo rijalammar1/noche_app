@@ -4,8 +4,15 @@ import 'dart:ui';
 import 'package:nocturne/features/venue3d/math3d.dart';
 
 class Face {
-  Face(this.pts, this.normal, this.base, {this.neon = false, this.tableId, this.accent = false, this.phase = 0})
-      : center = _avg(pts);
+  Face(
+    this.pts,
+    this.normal,
+    this.base, {
+    this.neon = false,
+    this.tableId,
+    this.accent = false,
+    this.phase = 0,
+  }) : center = _avg(pts);
   final List<Vec3> pts;
   final Vec3 normal;
   final Rgb base;
@@ -31,14 +38,24 @@ class Blob {
   final List<Offset> points; // x/z on the floor
   final Offset center;
 
-  factory Blob.circle(double x, double z, double r, [int n = 14]) => Blob(
-      [for (var i = 0; i < n; i++) Offset(x + math.cos(2 * math.pi * i / n) * r, z + math.sin(2 * math.pi * i / n) * r)],
-      Offset(x, z));
+  factory Blob.circle(double x, double z, double r, [int n = 14]) => Blob([
+    for (var i = 0; i < n; i++)
+      Offset(
+        x + math.cos(2 * math.pi * i / n) * r,
+        z + math.sin(2 * math.pi * i / n) * r,
+      ),
+  ], Offset(x, z));
 
   factory Blob.rect(double x, double z, double w, double d, [double rot = 0]) {
     final c = math.cos(rot), s = math.sin(rot);
-    Offset p(double lx, double lz) => Offset(x + lx * c + lz * s, z - lx * s + lz * c);
-    return Blob([p(-w / 2, -d / 2), p(w / 2, -d / 2), p(w / 2, d / 2), p(-w / 2, d / 2)], Offset(x, z));
+    Offset p(double lx, double lz) =>
+        Offset(x + lx * c + lz * s, z - lx * s + lz * c);
+    return Blob([
+      p(-w / 2, -d / 2),
+      p(w / 2, -d / 2),
+      p(w / 2, d / 2),
+      p(-w / 2, d / 2),
+    ], Offset(x, z));
   }
 }
 
@@ -65,7 +82,8 @@ abstract final class Geo {
   }) {
     final hx = size.x / 2, hz = size.z / 2, h = size.y;
     final c = math.cos(rotY), s = math.sin(rotY);
-    Vec3 tf(Vec3 p) => Vec3(at.x + p.x * c + p.z * s, at.y + p.y, at.z - p.x * s + p.z * c);
+    Vec3 tf(Vec3 p) =>
+        Vec3(at.x + p.x * c + p.z * s, at.y + p.y, at.z - p.x * s + p.z * c);
     Vec3 rn(Vec3 n) => Vec3(n.x * c + n.z * s, n.y, -n.x * s + n.z * c);
 
     void quad(Vec3 o, Vec3 u, Vec3 v, Vec3 n, {bool top = false}) {
@@ -74,24 +92,52 @@ abstract final class Geo {
       for (var i = 0; i < nu; i++) {
         for (var j = 0; j < nv; j++) {
           Vec3 p(int a, int b) => tf(o + u * (a / nu) + v * (b / nv));
-          out.add(Face(
-            [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)],
-            rn(n),
-            color,
-            neon: neon,
-            accent: top && accentTop,
-            tableId: top && accentTop ? tableId : null,
-            phase: neon ? phase + i * 1.7 + j * 2.3 + at.x * 0.9 : 0,
-          ));
+          out.add(
+            Face(
+              [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)],
+              rn(n),
+              color,
+              neon: neon,
+              accent: top && accentTop,
+              tableId: top && accentTop ? tableId : null,
+              phase: neon ? phase + i * 1.7 + j * 2.3 + at.x * 0.9 : 0,
+            ),
+          );
         }
       }
     }
 
-    quad(Vec3(-hx, h, -hz), Vec3(2 * hx, 0, 0), Vec3(0, 0, 2 * hz), const Vec3(0, 1, 0), top: true);
-    quad(Vec3(hx, 0, -hz), Vec3(0, 0, 2 * hz), Vec3(0, h, 0), const Vec3(1, 0, 0));
-    quad(Vec3(-hx, 0, -hz), Vec3(0, 0, 2 * hz), Vec3(0, h, 0), const Vec3(-1, 0, 0));
-    quad(Vec3(-hx, 0, hz), Vec3(2 * hx, 0, 0), Vec3(0, h, 0), const Vec3(0, 0, 1));
-    quad(Vec3(-hx, 0, -hz), Vec3(2 * hx, 0, 0), Vec3(0, h, 0), const Vec3(0, 0, -1));
+    quad(
+      Vec3(-hx, h, -hz),
+      Vec3(2 * hx, 0, 0),
+      Vec3(0, 0, 2 * hz),
+      const Vec3(0, 1, 0),
+      top: true,
+    );
+    quad(
+      Vec3(hx, 0, -hz),
+      Vec3(0, 0, 2 * hz),
+      Vec3(0, h, 0),
+      const Vec3(1, 0, 0),
+    );
+    quad(
+      Vec3(-hx, 0, -hz),
+      Vec3(0, 0, 2 * hz),
+      Vec3(0, h, 0),
+      const Vec3(-1, 0, 0),
+    );
+    quad(
+      Vec3(-hx, 0, hz),
+      Vec3(2 * hx, 0, 0),
+      Vec3(0, h, 0),
+      const Vec3(0, 0, 1),
+    );
+    quad(
+      Vec3(-hx, 0, -hz),
+      Vec3(2 * hx, 0, 0),
+      Vec3(0, h, 0),
+      const Vec3(0, 0, -1),
+    );
   }
 
   static void cylinder(
@@ -108,15 +154,34 @@ abstract final class Geo {
     for (var i = 0; i < sides; i++) {
       final a0 = 2 * math.pi * i / sides, a1 = 2 * math.pi * (i + 1) / sides;
       final am = (a0 + a1) / 2;
-      Vec3 p(double a, double y) => Vec3(at.x + math.cos(a) * radius, at.y + y, at.z + math.sin(a) * radius);
-      out.add(Face([p(a0, 0), p(a1, 0), p(a1, height), p(a0, height)], Vec3(math.cos(am), 0, math.sin(am)), color));
+      Vec3 p(double a, double y) => Vec3(
+        at.x + math.cos(a) * radius,
+        at.y + y,
+        at.z + math.sin(a) * radius,
+      );
+      out.add(
+        Face(
+          [p(a0, 0), p(a1, 0), p(a1, height), p(a0, height)],
+          Vec3(math.cos(am), 0, math.sin(am)),
+          color,
+        ),
+      );
     }
-    out.add(Face(
-      [for (var i = 0; i < sides; i++) Vec3(at.x + math.cos(2 * math.pi * i / sides) * radius, at.y + height, at.z + math.sin(2 * math.pi * i / sides) * radius)],
-      const Vec3(0, 1, 0),
-      capColor ?? color,
-      accent: accentCap,
-      tableId: accentCap ? tableId : null,
-    ));
+    out.add(
+      Face(
+        [
+          for (var i = 0; i < sides; i++)
+            Vec3(
+              at.x + math.cos(2 * math.pi * i / sides) * radius,
+              at.y + height,
+              at.z + math.sin(2 * math.pi * i / sides) * radius,
+            ),
+        ],
+        const Vec3(0, 1, 0),
+        capColor ?? color,
+        accent: accentCap,
+        tableId: accentCap ? tableId : null,
+      ),
+    );
   }
 }

@@ -41,44 +41,135 @@ class VenueScene {
 
   void _build() {
     // Stage, booth, LED wall, speakers.
-    Geo.box(solids, at: const Vec3(0, 0, -13.1), size: const Vec3(11, 0.7, 3.6), color: _stage);
-    Geo.box(solids, at: const Vec3(0, 0.7, -13.4), size: const Vec3(3.8, 1.0, 1.2), color: _dark);
-    Geo.box(solids, at: const Vec3(0, 1.7, -13.4), size: const Vec3(3.4, 0.08, 0.8), color: _metal);
-    Geo.box(solids, at: const Vec3(0, 0.82, -12.78), size: const Vec3(3.6, 0.3, 0.04), color: _cyan, neon: true);
-    Geo.box(solids, at: const Vec3(0, 0, -14.85), size: const Vec3(11, 5.2, 0.2), color: _dark);
-    Geo.box(solids, at: const Vec3(0, 0.9, -14.72), size: const Vec3(10, 3.4, 0.05), color: _rose, neon: true, maxTile: 1.0);
+    Geo.box(
+      solids,
+      at: const Vec3(0, 0, -13.1),
+      size: const Vec3(11, 0.7, 3.6),
+      color: _stage,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(0, 0.7, -13.4),
+      size: const Vec3(3.8, 1.0, 1.2),
+      color: _dark,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(0, 1.7, -13.4),
+      size: const Vec3(3.4, 0.08, 0.8),
+      color: _metal,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(0, 0.82, -12.78),
+      size: const Vec3(3.6, 0.3, 0.04),
+      color: _cyan,
+      neon: true,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(0, 0, -14.85),
+      size: const Vec3(11, 5.2, 0.2),
+      color: _dark,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(0, 0.9, -14.72),
+      size: const Vec3(10, 3.4, 0.05),
+      color: _rose,
+      neon: true,
+      maxTile: 1.0,
+    );
     for (final sx in [-6.4, 6.4]) {
-      Geo.box(solids, at: Vec3(sx, 0, -12.8), size: const Vec3(1.3, 2.6, 1.3), color: _dark);
+      Geo.box(
+        solids,
+        at: Vec3(sx, 0, -12.8),
+        size: const Vec3(1.3, 2.6, 1.3),
+        color: _dark,
+      );
       shadows.add(Blob.rect(sx, -12.8, 1.8, 1.8));
     }
     shadows.add(Blob.rect(0, -13.1, 11.8, 4.2));
 
     // Bar along the right wall.
-    Geo.box(solids, at: const Vec3(10.9, 0, 4), size: const Vec3(1.6, 1.15, 14), color: _barBody);
-    Geo.box(solids, at: const Vec3(10.9, 1.15, 4), size: const Vec3(1.9, 0.08, 14.2), color: _barTop);
-    Geo.box(solids, at: const Vec3(10.05, 0.2, 4), size: const Vec3(0.05, 0.1, 13.6), color: _cyan, neon: true);
-    Geo.box(solids, at: const Vec3(11.75, 0, 4), size: const Vec3(0.5, 2.4, 14), color: _dark);
-    Geo.box(solids, at: const Vec3(11.46, 1.5, 4), size: const Vec3(0.04, 0.06, 13), color: _cyan, neon: true);
+    Geo.box(
+      solids,
+      at: const Vec3(10.9, 0, 4),
+      size: const Vec3(1.6, 1.15, 14),
+      color: _barBody,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(10.9, 1.15, 4),
+      size: const Vec3(1.9, 0.08, 14.2),
+      color: _barTop,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(10.05, 0.2, 4),
+      size: const Vec3(0.05, 0.1, 13.6),
+      color: _cyan,
+      neon: true,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(11.75, 0, 4),
+      size: const Vec3(0.5, 2.4, 14),
+      color: _dark,
+    );
+    Geo.box(
+      solids,
+      at: const Vec3(11.46, 1.5, 4),
+      size: const Vec3(0.04, 0.06, 13),
+      color: _cyan,
+      neon: true,
+    );
     shadows.add(Blob.rect(10.9, 4, 2.6, 14.8));
     for (var k = 0; k < 9; k++) {
-      Geo.cylinder(solids, at: Vec3(9.2, 0, -1.5 + k * 1.5), radius: 0.26, height: 0.7, sides: 8, color: _leather, capColor: _leatherLight);
+      Geo.cylinder(
+        solids,
+        at: Vec3(9.2, 0, -1.5 + k * 1.5),
+        radius: 0.26,
+        height: 0.7,
+        sides: 8,
+        color: _leather,
+        capColor: _leatherLight,
+      );
     }
 
     // Entrance gate.
     for (final px in [-1.8, 1.8]) {
-      Geo.box(solids, at: Vec3(px, 0, 14.6), size: const Vec3(0.4, 3.2, 0.4), color: _dark);
+      Geo.box(
+        solids,
+        at: Vec3(px, 0, 14.6),
+        size: const Vec3(0.4, 3.2, 0.4),
+        color: _dark,
+      );
     }
-    Geo.box(solids, at: const Vec3(0, 3.2, 14.6), size: const Vec3(4, 0.18, 0.4), color: _rose, neon: true);
+    Geo.box(
+      solids,
+      at: const Vec3(0, 3.2, 14.6),
+      size: const Vec3(4, 0.18, 0.4),
+      color: _rose,
+      neon: true,
+    );
 
     // Dance floor tiles.
     for (var ix = -5; ix < 5; ix++) {
       for (var iz = -11; iz < -4; iz++) {
         final x0 = ix + 0.04, x1 = ix + 0.96, z0 = iz + 0.04, z1 = iz + 0.96;
-        danceTiles.add(FloorTile(
-          [Vec3(x0, 0.01, z0), Vec3(x1, 0.01, z0), Vec3(x1, 0.01, z1), Vec3(x0, 0.01, z1)],
-          ix + 0.5,
-          iz + 0.5,
-        ));
+        danceTiles.add(
+          FloorTile(
+            [
+              Vec3(x0, 0.01, z0),
+              Vec3(x1, 0.01, z0),
+              Vec3(x1, 0.01, z1),
+              Vec3(x0, 0.01, z1),
+            ],
+            ix + 0.5,
+            iz + 0.5,
+          ),
+        );
       }
     }
 
@@ -91,16 +182,50 @@ class VenueScene {
   void _booth(VenueTable t) {
     final r = t.rotation;
     final c = math.cos(r), s = math.sin(r);
-    Vec3 w(double lx, double lz) => Vec3(t.x + lx * c + lz * s, 0, t.z - lx * s + lz * c);
-    Geo.box(solids, at: w(-1.15, 0), size: const Vec3(0.5, 1.15, 3.6), rotY: r, color: _leather);
-    Geo.box(solids, at: w(-0.55, 0), size: const Vec3(0.8, 0.5, 3.6), rotY: r, color: _leatherLight);
+    Vec3 w(double lx, double lz) =>
+        Vec3(t.x + lx * c + lz * s, 0, t.z - lx * s + lz * c);
+    Geo.box(
+      solids,
+      at: w(-1.15, 0),
+      size: const Vec3(0.5, 1.15, 3.6),
+      rotY: r,
+      color: _leather,
+    );
+    Geo.box(
+      solids,
+      at: w(-0.55, 0),
+      size: const Vec3(0.8, 0.5, 3.6),
+      rotY: r,
+      color: _leatherLight,
+    );
     for (final sz in [-1.6, 1.6]) {
-      Geo.box(solids, at: w(0.6, sz), size: const Vec3(1.6, 0.5, 0.45), rotY: r, color: _leatherLight);
+      Geo.box(
+        solids,
+        at: w(0.6, sz),
+        size: const Vec3(1.6, 0.5, 0.45),
+        rotY: r,
+        color: _leatherLight,
+      );
     }
-    Geo.box(solids, at: w(0.55, 0), size: const Vec3(1.0, 0.55, 1.7), rotY: r, color: _dark, accentTop: true, tableId: t.id);
+    Geo.box(
+      solids,
+      at: w(0.55, 0),
+      size: const Vec3(1.0, 0.55, 1.7),
+      rotY: r,
+      color: _dark,
+      accentTop: true,
+      tableId: t.id,
+    );
     for (final bz in [-0.4, 0.4]) {
       final p = w(0.55, bz);
-      Geo.cylinder(solids, at: Vec3(p.x, 0.55, p.z), radius: 0.07, height: 0.32, sides: 6, color: _gold);
+      Geo.cylinder(
+        solids,
+        at: Vec3(p.x, 0.55, p.z),
+        radius: 0.07,
+        height: 0.32,
+        sides: 6,
+        color: _gold,
+      );
     }
     shadows.add(Blob.rect(t.x, t.z, 3.0, 3.9, r));
     labelAnchor[t.id] = Vec3(t.x, 2.3, t.z);
@@ -109,14 +234,36 @@ class VenueScene {
   void _round(VenueTable t) {
     final big = t.zone == TableZone.stage;
     final rad = big ? 0.75 : 0.65;
-    Geo.cylinder(solids, at: Vec3(t.x, 0, t.z), radius: 0.12, height: 0.82, sides: 6, color: _metal);
-    Geo.cylinder(solids, at: Vec3(t.x, 0.82, t.z), radius: rad, height: 0.09, sides: 12, color: _dark, accentCap: true, tableId: t.id);
+    Geo.cylinder(
+      solids,
+      at: Vec3(t.x, 0, t.z),
+      radius: 0.12,
+      height: 0.82,
+      sides: 6,
+      color: _metal,
+    );
+    Geo.cylinder(
+      solids,
+      at: Vec3(t.x, 0.82, t.z),
+      radius: rad,
+      height: 0.09,
+      sides: 12,
+      color: _dark,
+      accentCap: true,
+      tableId: t.id,
+    );
     final n = t.capacity >= 6 ? 5 : 4;
     for (var k = 0; k < n; k++) {
       final a = 2 * math.pi * k / n + 0.4;
-      Geo.cylinder(solids,
-          at: Vec3(t.x + math.cos(a) * 1.15, 0, t.z + math.sin(a) * 1.15),
-          radius: 0.24, height: 0.62, sides: 6, color: _leather, capColor: _leatherLight);
+      Geo.cylinder(
+        solids,
+        at: Vec3(t.x + math.cos(a) * 1.15, 0, t.z + math.sin(a) * 1.15),
+        radius: 0.24,
+        height: 0.62,
+        sides: 6,
+        color: _leather,
+        capColor: _leatherLight,
+      );
     }
     shadows.add(Blob.circle(t.x + 0.15, t.z + 0.15, 1.5));
     labelAnchor[t.id] = Vec3(t.x, 1.8, t.z);

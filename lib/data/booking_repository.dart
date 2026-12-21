@@ -14,7 +14,10 @@ class BookingStore {
     final raw = _prefs.getString(_key);
     if (raw == null) return [];
     try {
-      return [for (final e in jsonDecode(raw) as List) Booking.fromJson(Map<String, dynamic>.from(e as Map))];
+      return [
+        for (final e in jsonDecode(raw) as List)
+          Booking.fromJson(Map<String, dynamic>.from(e as Map)),
+      ];
     } catch (_) {
       return [];
     }
@@ -31,9 +34,11 @@ class BookingsController extends ChangeNotifier {
 
   List<Booking> get items => _items;
   List<Booking> get upcoming =>
-      _items.where((b) => b.isUpcoming).toList()..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+      _items.where((b) => b.isUpcoming).toList()
+        ..sort((a, b) => a.startsAt.compareTo(b.startsAt));
   List<Booking> get past =>
-      _items.where((b) => !b.isUpcoming).toList()..sort((a, b) => b.startsAt.compareTo(a.startsAt));
+      _items.where((b) => !b.isUpcoming).toList()
+        ..sort((a, b) => b.startsAt.compareTo(a.startsAt));
 
   Future<void> load() async {
     _items = _store.read();
@@ -47,14 +52,24 @@ class BookingsController extends ChangeNotifier {
   }
 
   Future<void> cancel(String id) async {
-    _items = [for (final b in _items) b.id == id ? b.copyWith(status: BookingStatus.cancelled) : b];
+    _items = [
+      for (final b in _items)
+        b.id == id ? b.copyWith(status: BookingStatus.cancelled) : b,
+    ];
     notifyListeners();
     await _store.write(_items);
   }
 
-  Set<String> bookedTables({required String clubId, required DateTime date, required String time}) => {
-        for (final b in _items)
-          if (b.status == BookingStatus.confirmed && b.clubId == clubId && sameDay(b.date, date) && b.time == time)
-            b.tableId
-      };
+  Set<String> bookedTables({
+    required String clubId,
+    required DateTime date,
+    required String time,
+  }) => {
+    for (final b in _items)
+      if (b.status == BookingStatus.confirmed &&
+          b.clubId == clubId &&
+          sameDay(b.date, date) &&
+          b.time == time)
+        b.tableId,
+  };
 }

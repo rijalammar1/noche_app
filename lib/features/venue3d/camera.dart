@@ -4,14 +4,23 @@ import 'dart:ui';
 import 'package:nocturne/features/venue3d/math3d.dart';
 
 class OrbitCamera {
-  OrbitCamera({required this.yaw, required this.pitch, required this.distance, required this.target});
+  OrbitCamera({
+    required this.yaw,
+    required this.pitch,
+    required this.distance,
+    required this.target,
+  });
   double yaw, pitch, distance;
   Vec3 target;
 
   static const double fov = 0.9;
-  static const double minDistance = 10, maxDistance = 46, minPitch = 0.38, maxPitch = 1.4;
+  static const double minDistance = 10,
+      maxDistance = 46,
+      minPitch = 0.38,
+      maxPitch = 1.4;
 
-  OrbitCamera clone() => OrbitCamera(yaw: yaw, pitch: pitch, distance: distance, target: target);
+  OrbitCamera clone() =>
+      OrbitCamera(yaw: yaw, pitch: pitch, distance: distance, target: target);
   void setFrom(OrbitCamera o) {
     yaw = o.yaw;
     pitch = o.pitch;
@@ -22,16 +31,36 @@ class OrbitCamera {
 
 /// Camera matrices for one frame + projection / picking helpers.
 class CameraFrame {
-  CameraFrame._(this.position, this.forward, this.right, this.up, this.focal, this.cx, this.cy);
+  CameraFrame._(
+    this.position,
+    this.forward,
+    this.right,
+    this.up,
+    this.focal,
+    this.cx,
+    this.cy,
+  );
 
   factory CameraFrame(OrbitCamera cam, Size size) {
-    final dir = Vec3(math.cos(cam.pitch) * math.sin(cam.yaw), math.sin(cam.pitch), math.cos(cam.pitch) * math.cos(cam.yaw));
+    final dir = Vec3(
+      math.cos(cam.pitch) * math.sin(cam.yaw),
+      math.sin(cam.pitch),
+      math.cos(cam.pitch) * math.cos(cam.yaw),
+    );
     final pos = cam.target + dir * cam.distance;
     final fwd = dir * -1.0;
     final right = fwd.cross(const Vec3(0, 1, 0)).normalized();
     final up = right.cross(fwd);
     final focal = (size.height / 2) / math.tan(OrbitCamera.fov / 2);
-    return CameraFrame._(pos, fwd, right, up, focal, size.width / 2, size.height / 2);
+    return CameraFrame._(
+      pos,
+      fwd,
+      right,
+      up,
+      focal,
+      size.width / 2,
+      size.height / 2,
+    );
   }
 
   final Vec3 position, forward, right, up;

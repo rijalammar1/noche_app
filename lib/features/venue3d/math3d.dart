@@ -7,7 +7,8 @@ class Vec3 {
   Vec3 operator -(Vec3 o) => Vec3(x - o.x, y - o.y, z - o.z);
   Vec3 operator *(double s) => Vec3(x * s, y * s, z * s);
   double dot(Vec3 o) => x * o.x + y * o.y + z * o.z;
-  Vec3 cross(Vec3 o) => Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
+  Vec3 cross(Vec3 o) =>
+      Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
   double get length => math.sqrt(x * x + y * y + z * z);
   Vec3 normalized() {
     final l = length;
@@ -22,7 +23,8 @@ class Vec3 {
 class Rgb {
   const Rgb(this.r, this.g, this.b);
   final double r, g, b;
-  Rgb mix(Rgb o, double t) => Rgb(r + (o.r - r) * t, g + (o.g - g) * t, b + (o.b - b) * t);
+  Rgb mix(Rgb o, double t) =>
+      Rgb(r + (o.r - r) * t, g + (o.g - g) * t, b + (o.b - b) * t);
 }
 
 int packRgb(double r, double g, double b) {
