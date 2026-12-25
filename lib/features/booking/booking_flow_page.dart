@@ -140,14 +140,25 @@ class _BookingFlowPageState extends State<BookingFlowPage> {
     if (_draft.table == null) return;
     final deps = AppScope.of(context);
     final nav = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
     setState(() => _submitting = true);
-    await Future<void>.delayed(
-      const Duration(milliseconds: 900),
-    ); // stands in for the API call
-    final booking = _buildBooking();
-    await deps.bookings.add(booking);
-    if (!mounted) return;
-    nav.pushReplacement(fadeSlideRoute(ConfirmationPage(booking: booking)));
+    try {
+      await Future<void>.delayed(
+        const Duration(milliseconds: 900),
+      ); // stands in for the API call
+      final booking = _buildBooking();
+      await deps.bookings.add(booking);
+      if (!mounted) return;
+      nav.pushReplacement(fadeSlideRoute(ConfirmationPage(booking: booking)));
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _submitting = false);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Could not save the reservation. Please try again.'),
+        ),
+      );
+    }
   }
 
   Widget _bar() {
