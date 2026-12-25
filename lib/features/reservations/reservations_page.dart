@@ -233,6 +233,13 @@ class _Ticket extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               _kv('Code', b.code, AppColors.gold),
+              _kv('Name', b.name),
+              _kv(
+                'Payment',
+                b.splitWays > 1
+                    ? 'Split ${b.splitWays} ways'
+                    : 'Paid by one person',
+              ),
               _kv('Table', b.tableTitle),
               _kv('Minimum spend', money(b.minSpend)),
               if (b.order.isNotEmpty) ...[
@@ -241,8 +248,9 @@ class _Ticket extends StatelessWidget {
                 for (final l in b.order)
                   _kv('${l.qty} × ${l.name}', money(l.total)),
                 if (b.drinksServing != null)
-                  _kv('Drinks served', b.drinksServing!),
-                if (b.foodServing != null) _kv('Food served', b.foodServing!),
+                  _kv('Drinks served at', b.drinksServing!),
+                if (b.foodServing != null)
+                  _kv('Food served at', b.foodServing!),
                 if (b.promoTitle != null)
                   _kv(
                     b.promoTitle!,

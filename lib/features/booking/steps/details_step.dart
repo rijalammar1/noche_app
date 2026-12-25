@@ -1,10 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nocturne/core/theme/app_theme.dart';
 import 'package:nocturne/core/utils/format.dart';
 import 'package:nocturne/core/widgets/widgets.dart';
 import 'package:nocturne/data/models/catalog.dart';
 import 'package:nocturne/features/booking/booking_draft.dart';
+import 'package:nocturne/features/booking/widgets/name_field.dart';
 
 class DetailsStep extends StatelessWidget {
   const DetailsStep({super.key, required this.draft, required this.catalog});
@@ -27,6 +28,9 @@ class DetailsStep extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
           children: [
+            Text('RESERVATION NAME', style: AppText.label()),
+            NameField(draft: draft),
+            const SizedBox(height: 28),
             Text('DATE', style: AppText.label()),
             const SizedBox(height: 12),
             SizedBox(
@@ -52,42 +56,19 @@ class DetailsStep extends StatelessWidget {
                   ? const SizedBox(width: double.infinity)
                   : Padding(
                       padding: const EdgeInsets.only(top: 16),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.only(top: 6),
-                            width: 6,
-                            height: 6,
-                            decoration: const BoxDecoration(
-                              color: AppColors.accent,
-                              shape: BoxShape.circle,
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '${event.title}  ',
+                              style: AppText.body(weight: FontWeight.w600),
                             ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: '${event.title}  ',
-                                    style: AppText.body(
-                                      size: 14,
-                                      weight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: catalog.djNames(event),
-                                    style: AppText.body(
-                                      size: 14,
-                                      color: AppColors.textDim,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            TextSpan(
+                              text: catalog.djNames(event),
+                              style: AppText.body(color: AppColors.textDim),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
             ),
@@ -107,7 +88,7 @@ class DetailsStep extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 28),
-            Text('GUESTS', style: AppText.label()),
+            Text('GUESTS (INCLUDING YOU)', style: AppText.label()),
             const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -161,6 +142,7 @@ class _DateChip extends StatelessWidget {
   final DateTime date;
   final bool selected, hasEvent;
   final VoidCallback onTap;
+
   @override
   Widget build(BuildContext context) => PressScale(
     onTap: onTap,
@@ -169,7 +151,7 @@ class _DateChip extends StatelessWidget {
       width: 64,
       decoration: BoxDecoration(
         color: selected ? AppColors.accent.o(0.14) : Colors.transparent,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: selected ? AppColors.accent : AppColors.line),
         boxShadow: selected
             ? [
@@ -211,6 +193,7 @@ class _StepBtn extends StatelessWidget {
   const _StepBtn({required this.icon, required this.onTap});
   final IconData icon;
   final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) => PressScale(
     onTap: onTap == null

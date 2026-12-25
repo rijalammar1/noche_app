@@ -3,6 +3,7 @@ import 'package:nocturne/core/theme/app_theme.dart';
 import 'package:nocturne/core/utils/format.dart';
 import 'package:nocturne/core/widgets/widgets.dart';
 import 'package:nocturne/features/booking/booking_draft.dart';
+import 'package:nocturne/features/booking/widgets/payment_section.dart';
 
 class ReviewStep extends StatelessWidget {
   const ReviewStep({super.key, required this.draft});
@@ -28,6 +29,7 @@ class ReviewStep extends StatelessWidget {
             style: AppText.body(color: AppColors.textDim),
           ),
           const SizedBox(height: 20),
+          _Row('Name', d.name.trim()),
           _Row('Date', dateLabel(d.date)),
           _Row('Arrival', d.time),
           _Row('Guests', '${d.guests}'),
@@ -39,72 +41,23 @@ class ReviewStep extends StatelessWidget {
             const SizedBox(height: 8),
             for (final l in d.lines)
               _Row('${l.qty} × ${l.name}', money(l.total)),
-            if (d.hasDrinks)
-              _Row(
-                'Drinks served',
-                '${d.drinksServing.label} · ${d.drinksServing.clock(d.time)}',
-              ),
-            if (d.hasFood)
-              _Row(
-                'Food served',
-                '${d.foodServing.label} · ${d.foodServing.clock(d.time)}',
-              ),
+            if (d.hasDrinks) _Row('Drinks served at', d.drinksAt),
+            if (d.hasFood) _Row('Food served at', d.foodAt),
           ],
           if (promos.isNotEmpty && d.subtotal > 0) ...[
             const SizedBox(height: 28),
             Text('OFFERS', style: AppText.label()),
             const SizedBox(height: 10),
             for (final p in promos)
-              PressScale(
+              _OfferTile(
+                selected: d.promo?.id == p.id,
+                title: p.title,
+                text: p.description,
                 onTap: () => d.setPromo(d.promo?.id == p.id ? null : p),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: d.promo?.id == p.id
-                          ? AppColors.accent
-                          : AppColors.line,
-                    ),
-                    color: d.promo?.id == p.id
-                        ? AppColors.accent.o(0.10)
-                        : Colors.transparent,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              p.title,
-                              style: AppText.body(weight: FontWeight.w600),
-                            ),
-                            Text(
-                              p.description,
-                              style: AppText.body(
-                                size: 12.5,
-                                color: AppColors.textDim,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        d.promo?.id == p.id
-                            ? Icons.check_circle_rounded
-                            : Icons.circle_outlined,
-                        color: d.promo?.id == p.id
-                            ? AppColors.accent
-                            : AppColors.textDim,
-                      ),
-                    ],
-                  ),
-                ),
               ),
           ],
+          const SizedBox(height: 28),
+          PaymentSection(draft: d),
           const SizedBox(height: 24),
           Container(height: 1, color: AppColors.line),
           const SizedBox(height: 16),
@@ -149,6 +102,7 @@ class _Row extends StatelessWidget {
   const _Row(this.k, this.v, {this.color = AppColors.text});
   final String k, v;
   final Color color;
+
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 7),
@@ -156,24 +110,64 @@ class _Row extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: Text(
-            k,
-            style: AppText.body(size: 14, color: AppColors.textDim),
-          ),
+          child: Text(k, style: AppText.body(color: AppColors.textDim)),
         ),
         const SizedBox(width: 12),
         Flexible(
           child: Text(
             v,
             textAlign: TextAlign.right,
-            style: AppText.body(
-              size: 14,
-              weight: FontWeight.w600,
-              color: color,
-            ),
+            style: AppText.body(weight: FontWeight.w600, color: color),
           ),
         ),
       ],
+    ),
+  );
+}
+
+class _OfferTile extends StatelessWidget {
+  const _OfferTile({
+    required this.selected,
+    required this.title,
+    required this.text,
+    required this.onTap,
+  });
+  final bool selected;
+  final String title, text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => PressScale(
+    onTap: onTap,
+    child: AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: selected ? AppColors.accent : AppColors.line),
+        color: selected ? AppColors.accent.o(0.10) : Colors.transparent,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: AppText.body(weight: FontWeight.w600)),
+                Text(
+                  text,
+                  style: AppText.body(size: 12.5, color: AppColors.textDim),
+                ),
+              ],
+            ),
+          ),
+          Icon(
+            selected ? Icons.check_circle_rounded : Icons.circle_outlined,
+            color: selected ? AppColors.accent : AppColors.textDim,
+          ),
+        ],
+      ),
     ),
   );
 }

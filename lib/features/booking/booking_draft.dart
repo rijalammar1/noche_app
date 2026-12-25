@@ -6,102 +6,79 @@ import 'package:nocturne/data/models/venue_table.dart';
 
 const kTimeSlots = ['20:00', '21:00', '22:00', '23:00', '00:00', '01:00'];
 
-enum ServingTime { onArrival, plus30, plus60, plus120 }
-
-extension ServingTimeX on ServingTime {
-  int get minutes => switch (this) {
-    ServingTime.onArrival => 0,
-    ServingTime.plus30 => 30,
-    ServingTime.plus60 => 60,
-    ServingTime.plus120 => 120,
-  };
-  String get label => switch (this) {
-    ServingTime.onArrival => 'On arrival',
-    ServingTime.plus30 => '+30 min',
-    ServingTime.plus60 => '+1 hr',
-    ServingTime.plus120 => '+2 hr',
-  };
-  String clock(String start) => addMinutes(start, minutes);
-}
+/// Clock times a guest can request for serving: arrival, then every 30 minutes
+/// up to 3 hours later.
+List<String> servingSlots(String arrival) => [
+  for (var i = 0; i <= 6; i++) addMinutes(arrival, i * 30),
+];
 
 /// All state for one in-progress reservation.
 class BookingDraft extends ChangeNotifier {
   BookingDraft({required this.club, DateTime? date})
     : _date = dateOnly(date ?? DateTime.now());
   final Club club;
+
   DateTime _date;
   String _time = '22:00';
   int _guests = 4;
-  String? _tableId;
+  String _name = '';
+  int _splitWays = 1; // 1 = one person pays; 2+ = split evenly
+  String? _tableId, _drinksAt, _foodAt; // serving null = default after arrival
   final Map<String, int> _qty = {};
-  ServingTime _drinks = ServingTime.plus30;
-  ServingTime _food = ServingTime.plus60;
   Promotion? _promo;
 
   DateTime get date => _date;
   String get time => _time;
   int get guests => _guests;
+  String get name => _name;
+  bool get hasName => _name.trim().isNotEmpty;
+  int get splitWays => _splitWays;
   String? get tableId => _tableId;
-  ServingTime get drinksServing => _drinks;
-  ServingTime get foodServing => _food;
   Promotion? get promo => _promo;
+  String get drinksAt => _drinksAt ?? addMinutes(_time, 30);
+  String get foodAt => _foodAt ?? addMinutes(_time, 60);
   VenueTable? get table =>
       _tableId == null ? null : club.tables.firstWhere((t) => t.id == _tableId);
+  int get minSpend => table?.minSpend ?? 0;
 
-  void setDate(DateTime d) {
+  void _set(VoidCallback change) {
+    change();
+    notifyListeners();
+  }
+
+  void setName(String v) => _set(() => _name = v);
+  void setDate(DateTime d) => _set(() {
     _date = dateOnly(d);
     _tableId = null;
-    notifyListeners();
-  }
-
-  void setTime(String t) {
+  });
+  void setTime(String t) => _set(() {
     _time = t;
     _tableId = null;
-    notifyListeners();
-  }
-
-  void setGuests(int g) {
+    _drinksAt = _foodAt = null; // serving defaults follow the new arrival
+  });
+  void setGuests(int g) => _set(() {
     _guests = g.clamp(1, 12).toInt();
     final t = table;
     if (t != null && t.capacity < _guests) _tableId = null;
-    notifyListeners();
-  }
-
-  void selectTable(String? id) {
-    _tableId = id;
-    notifyListeners();
-  }
+    if (_splitWays > _guests) _splitWays = _guests < 2 ? 1 : _guests;
+  });
+  void setSplitWays(int n) =>
+      _set(() => _splitWays = _guests < 2 ? 1 : n.clamp(1, _guests).toInt());
+  void selectTable(String? id) => _set(() => _tableId = id);
+  void setDrinksAt(String t) => _set(() => _drinksAt = t);
+  void setFoodAt(String t) => _set(() => _foodAt = t);
+  void setPromo(Promotion? p) => _set(() => _promo = p);
 
   int qty(String id) => _qty[id] ?? 0;
-  void add(String id) {
-    _qty[id] = qty(id) + 1;
-    notifyListeners();
-  }
-
-  void remove(String id) {
+  void add(String id) => _set(() => _qty[id] = qty(id) + 1);
+  void remove(String id) => _set(() {
     final q = qty(id) - 1;
     if (q <= 0) {
       _qty.remove(id);
     } else {
       _qty[id] = q;
     }
-    notifyListeners();
-  }
-
-  void setDrinksServing(ServingTime s) {
-    _drinks = s;
-    notifyListeners();
-  }
-
-  void setFoodServing(ServingTime s) {
-    _food = s;
-    notifyListeners();
-  }
-
-  void setPromo(Promotion? p) {
-    _promo = p;
-    notifyListeners();
-  }
+  });
 
   List<OrderLine> get lines => [
     for (final m in club.orderables)
@@ -118,6 +95,7 @@ class BookingDraft extends ChangeNotifier {
   int get subtotal => lines.fold(0, (s, l) => s + l.total);
   bool get hasDrinks => lines.any((l) => !l.isFood);
   bool get hasFood => lines.any((l) => l.isFood);
+
   int get discount {
     final p = _promo;
     if (p == null || !p.isEligible(_date, _time)) return 0;
@@ -125,4 +103,12 @@ class BookingDraft extends ChangeNotifier {
   }
 
   int get total => subtotal - discount;
+
+  /// The bill people actually settle: the larger of the order and the table minimum.
+  int get billBase => total > minSpend ? total : minSpend;
+
+  /// Each person's share, rounded up to the nearest Rp 1.000.
+  int get perPerson => _splitWays <= 1
+      ? billBase
+      : ((billBase / _splitWays) / 1000).ceil() * 1000;
 }
