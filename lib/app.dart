@@ -14,6 +14,12 @@ class NocturneApp extends StatelessWidget {
       title: 'Nocturne',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
+      // Big system fonts would overflow the condensed headlines.
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        minScaleFactor: 1,
+        maxScaleFactor: 1.15,
+        child: child!,
+      ),
       home: const HomeShell(),
     ),
   );

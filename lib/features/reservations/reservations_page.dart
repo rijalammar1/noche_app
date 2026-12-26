@@ -65,7 +65,7 @@ class _ReservationsPageState extends State<ReservationsPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(
-                            Icons.confirmation_number_outlined,
+                            AppIcons.ticket,
                             size: 36,
                             color: AppColors.textDim,
                           ),

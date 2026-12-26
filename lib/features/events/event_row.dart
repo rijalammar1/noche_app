@@ -38,7 +38,7 @@ class EventRow extends StatelessWidget {
             ),
             const Padding(
               padding: EdgeInsets.only(top: 8),
-              child: Icon(Icons.chevron_right_rounded, color: AppColors.textDim),
+              child: Icon(AppIcons.chevronRight, color: AppColors.textDim),
             ),
           ]),
         ),

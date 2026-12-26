@@ -19,7 +19,7 @@ class ClubSliverHeader extends StatelessWidget {
     leading: Padding(
       padding: const EdgeInsets.all(8),
       child: RoundIconButton(
-        icon: Icons.arrow_back_ios_new_rounded,
+        icon: AppIcons.back,
         onTap: () => Navigator.of(context).pop(),
       ),
     ),
@@ -50,7 +50,12 @@ class ClubSliverHeader extends StatelessWidget {
                   style: AppText.label(color: AppColors.text),
                 ),
                 const SizedBox(height: 6),
-                Text(club.name, style: AppText.display(56)),
+                Text(
+                  club.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.display(56),
+                ),
                 Text(
                   club.tagline,
                   style: AppText.body(color: AppColors.textDim),

@@ -76,8 +76,9 @@ class PaymentSection extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 12),
-                      Text(
-                        'Each pays about ${money(draft.perPerson)}',
+                      AnimatedNumber(
+                        value: draft.perPerson,
+                        format: (v) => 'Each pays about ${money(v)}',
                         style: AppText.display(26, color: AppColors.gold),
                       ),
                       const SizedBox(height: 4),
@@ -114,7 +115,7 @@ class _Count extends StatelessWidget {
       IconButton(
         visualDensity: VisualDensity.compact,
         onPressed: onMinus,
-        icon: const Icon(Icons.remove_rounded, size: 18),
+        icon: const Icon(AppIcons.minus, size: 18),
       ),
       SizedBox(
         width: 28,
@@ -127,7 +128,7 @@ class _Count extends StatelessWidget {
       IconButton(
         visualDensity: VisualDensity.compact,
         onPressed: onPlus,
-        icon: const Icon(Icons.add_rounded, size: 18),
+        icon: const Icon(AppIcons.plus, size: 18),
       ),
     ],
   );

@@ -1,5 +1,6 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
+
+export 'package:nocturne/core/theme/app_icons.dart';
 
 abstract final class AppColors {
   static const bg = Color(0xFF0A090E);
@@ -28,19 +29,37 @@ extension ColorOpacity on Color {
   Color o(double opacity) => withAlpha((opacity.clamp(0.0, 1.0) * 255).round());
 }
 
-/// Three voices, one job each:
+/// Three bundled voices, one job each (all variable fonts, weight via `wght`):
 /// - display: Big Shoulders Display, condensed poster headlines and numerals
 /// - body:    Instrument Sans, readable UI copy
-/// - label:   DM Mono, tracked uppercase metadata (ticket / set-time feel)
+/// - label:   DM Mono, tracked uppercase metadata
+///
+/// `body` and `label` snap any requested size to a short scale, so the whole
+/// app uses only a handful of text sizes (body 12 / 13.5 / 15 / 17, label 11 / 12).
 abstract final class AppText {
+  static const _displayFamily = 'BigShoulders';
+  static const _bodyFamily = 'InstrumentSans';
+  static const _monoFamily = 'DMMono';
+
+  static const _bodySteps = [12.0, 13.5, 15.0, 17.0];
+  static const _labelSteps = [11.0, 12.0];
+
+  /// Digits keep equal width, so prices, times and counters line up.
+  static const _figures = [FontFeature.tabularFigures()];
+
+  static double _snap(double v, List<double> steps) =>
+      steps.reduce((a, b) => (v - a).abs() <= (v - b).abs() ? a : b);
+
   static TextStyle display(double size, {Color color = AppColors.text}) =>
-      GoogleFonts.bigShouldersDisplay(
+      TextStyle(
+        fontFamily: _displayFamily,
         fontSize:
             size * 1.2, // condensed faces need more size for the same presence
-        fontWeight: FontWeight.w800,
+        fontVariations: const [FontVariation('wght', 800)],
         height: 0.95,
         letterSpacing: -0.2,
         color: color,
+        fontFeatures: _figures,
       );
 
   static TextStyle body({
@@ -48,16 +67,19 @@ abstract final class AppText {
     FontWeight weight = FontWeight.w400,
     Color color = AppColors.text,
     double height = 1.4,
-  }) => GoogleFonts.instrumentSans(
-    fontSize: size,
-    fontWeight: weight,
+  }) => TextStyle(
+    fontFamily: _bodyFamily,
+    fontSize: _snap(size, _bodySteps),
+    fontVariations: [FontVariation('wght', weight.value.toDouble())],
     color: color,
     height: height,
+    fontFeatures: _figures,
   );
 
   static TextStyle label({Color color = AppColors.textDim, double size = 11}) =>
-      GoogleFonts.dmMono(
-        fontSize: size,
+      TextStyle(
+        fontFamily: _monoFamily,
+        fontSize: _snap(size, _labelSteps),
         fontWeight: FontWeight.w500,
         letterSpacing: 1.4,
         color: color,
@@ -75,7 +97,7 @@ ThemeData buildTheme() {
       error: AppColors.danger,
     ),
     textTheme: base.textTheme.apply(
-      fontFamily: GoogleFonts.instrumentSans().fontFamily,
+      fontFamily: 'InstrumentSans',
       bodyColor: AppColors.text,
       displayColor: AppColors.text,
     ),

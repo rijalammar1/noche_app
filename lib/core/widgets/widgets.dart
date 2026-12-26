@@ -1,4 +1,5 @@
 /// One import for all shared widgets.
+library;
 export 'buttons.dart';
 export 'layout.dart';
 export 'motion.dart';

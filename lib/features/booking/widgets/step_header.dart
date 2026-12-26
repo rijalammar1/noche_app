@@ -24,8 +24,8 @@ class StepHeader extends StatelessWidget {
               onPressed: onBack,
               icon: Icon(
                 step == 0
-                    ? Icons.close_rounded
-                    : Icons.arrow_back_ios_new_rounded,
+                    ? AppIcons.close
+                    : AppIcons.back,
                 size: 20,
               ),
             ),

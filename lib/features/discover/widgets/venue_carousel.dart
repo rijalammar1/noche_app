@@ -137,7 +137,7 @@ class _VenueCard extends StatelessWidget {
                       ),
                     ),
                     const Icon(
-                      Icons.star_rounded,
+                      AppIcons.star,
                       size: 16,
                       color: AppColors.gold,
                     ),

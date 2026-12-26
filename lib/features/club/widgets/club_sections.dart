@@ -41,6 +41,13 @@ class _ZoneRow extends StatelessWidget {
   final Club club;
   final TableZone zone;
 
+  IconData get _icon => switch (zone) {
+    TableZone.vip => AppIcons.vip,
+    TableZone.stage => AppIcons.stage,
+    TableZone.floor => AppIcons.floor,
+    TableZone.bar => AppIcons.bar,
+  };
+
   @override
   Widget build(BuildContext context) {
     final tables = club.tables.where((t) => t.zone == zone).toList();
@@ -50,6 +57,8 @@ class _ZoneRow extends StatelessWidget {
     return HairlineRow(
       child: Row(
         children: [
+          Icon(_icon, size: 20, color: AppColors.textDim),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(
               zone.label,
@@ -183,11 +192,7 @@ class _PackageCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Row(
               children: [
-                const Icon(
-                  Icons.check_rounded,
-                  size: 16,
-                  color: AppColors.mint,
-                ),
+                const Icon(AppIcons.check, size: 16, color: AppColors.mint),
                 const SizedBox(width: 8),
                 Text(item, style: AppText.body(size: 13.5)),
               ],

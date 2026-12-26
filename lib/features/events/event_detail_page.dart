@@ -30,7 +30,7 @@ class EventDetailPage extends StatelessWidget {
           expandedHeight: 320,
           backgroundColor: AppColors.bg,
           automaticallyImplyLeading: false,
-          leading: Padding(padding: const EdgeInsets.all(8), child: RoundIconButton(icon: Icons.arrow_back_ios_new_rounded, onTap: () => Navigator.of(context).pop())),
+          leading: Padding(padding: const EdgeInsets.all(8), child: RoundIconButton(icon: AppIcons.back, onTap: () => Navigator.of(context).pop())),
           flexibleSpace: FlexibleSpaceBar(
             collapseMode: CollapseMode.parallax,
             background: Stack(fit: StackFit.expand, children: [

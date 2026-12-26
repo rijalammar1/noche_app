@@ -83,8 +83,9 @@ class SceneProjection {
   void _projectSolids(double distance) {
     final visible = <Face>[], depths = <double>[];
     for (final face in scene.solids) {
-      if (face.normal.dot(frame.position - face.center) <= 0)
+      if (face.normal.dot(frame.position - face.center) <= 0) {
         continue; // back-facing
+      }
       final d = frame.depth(face.center);
       if (d < 1.0) continue;
       visible.add(face);

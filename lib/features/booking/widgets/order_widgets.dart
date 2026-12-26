@@ -116,7 +116,7 @@ class OrderItemRow extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white.o(0.25)),
                     ),
-                    child: const Icon(Icons.add_rounded, size: 20),
+                    child: const Icon(AppIcons.plus, size: 20),
                   ),
                 )
               : Container(
@@ -131,7 +131,7 @@ class OrderItemRow extends StatelessWidget {
                       IconButton(
                         visualDensity: VisualDensity.compact,
                         onPressed: onRemove,
-                        icon: const Icon(Icons.remove_rounded, size: 18),
+                        icon: const Icon(AppIcons.minus, size: 18),
                       ),
                       SizedBox(
                         width: 18,
@@ -147,7 +147,7 @@ class OrderItemRow extends StatelessWidget {
                       IconButton(
                         visualDensity: VisualDensity.compact,
                         onPressed: onAdd,
-                        icon: const Icon(Icons.add_rounded, size: 18),
+                        icon: const Icon(AppIcons.plus, size: 18),
                       ),
                     ],
                   ),

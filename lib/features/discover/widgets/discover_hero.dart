@@ -118,7 +118,12 @@ class DiscoverHero extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Text(event.title, style: AppText.display(58)),
+                Text(
+                  event.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.display(58),
+                ),
                 const SizedBox(height: 12),
                 Text.rich(
                   TextSpan(

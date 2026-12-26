@@ -72,7 +72,7 @@ class TableInfoCard extends StatelessWidget {
               onPressed: onClear,
               visualDensity: VisualDensity.compact,
               icon: const Icon(
-                Icons.close_rounded,
+                AppIcons.close,
                 size: 18,
                 color: AppColors.textDim,
               ),

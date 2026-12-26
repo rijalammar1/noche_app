@@ -77,8 +77,9 @@ class ReviewStep extends StatelessWidget {
                   style: AppText.body(size: 15, weight: FontWeight.w600),
                 ),
               ),
-              Text(
-                money(d.total),
+              AnimatedNumber(
+                value: d.total,
+                format: money,
                 style: AppText.display(30, color: AppColors.gold),
               ),
             ],
@@ -163,7 +164,7 @@ class _OfferTile extends StatelessWidget {
             ),
           ),
           Icon(
-            selected ? Icons.check_circle_rounded : Icons.circle_outlined,
+            selected ? AppIcons.checkCircle : AppIcons.circle,
             color: selected ? AppColors.accent : AppColors.textDim,
           ),
         ],

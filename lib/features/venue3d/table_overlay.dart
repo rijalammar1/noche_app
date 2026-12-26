@@ -124,8 +124,9 @@ class TableOverlay {
   ) {
     labelRects.clear();
     final order = [...proj.labelOrder];
-    if (selectedId != null && order.remove(selectedId))
+    if (selectedId != null && order.remove(selectedId)) {
       order.add(selectedId); // selected on top
+    }
     for (final id in order) {
       final st = states[id] ?? TableState.available;
       final selected = st == TableState.selected;

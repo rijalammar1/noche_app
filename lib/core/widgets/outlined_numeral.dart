@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Oversized outlined numeral used as a poster-style backdrop element.
@@ -16,9 +15,10 @@ class OutlinedNumeral extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text,
-    style: GoogleFonts.bigShouldersDisplay(
+    style: TextStyle(
+      fontFamily: 'BigShoulders',
       fontSize: size,
-      fontWeight: FontWeight.w800,
+      fontVariations: const [FontVariation('wght', 800)],
       height: 0.9,
       foreground: Paint()
         ..style = PaintingStyle.stroke

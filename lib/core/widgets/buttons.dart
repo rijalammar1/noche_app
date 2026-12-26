@@ -138,6 +138,7 @@ class SecondaryButton extends StatelessWidget {
 }
 
 /// Selectable chip with an optional second line ([sub]).
+/// Selectable chip with an optional leading [icon] and second line ([sub]).
 class Pill extends StatelessWidget {
   const Pill({
     super.key,
@@ -145,40 +146,59 @@ class Pill extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.sub,
+    this.icon,
   });
   final String label;
   final String? sub;
+  final IconData? icon;
   final bool selected;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => PressScale(
-    onTap: onTap,
-    child: AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        color: selected ? AppColors.accent.o(0.14) : Colors.transparent,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        border: Border.all(color: selected ? AppColors.accent : AppColors.line),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: AppText.body(
-              size: 14,
-              weight: FontWeight.w600,
-              color: selected ? AppColors.text : AppColors.textDim,
-            ),
+  Widget build(BuildContext context) {
+    final fg = selected ? AppColors.text : AppColors.textDim;
+    return PressScale(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.accent.o(0.14) : Colors.transparent,
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          border: Border.all(
+            color: selected ? AppColors.accent : AppColors.line,
           ),
-          if (sub != null)
-            Text(sub!, style: AppText.body(size: 11, color: AppColors.textDim)),
-        ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, size: 16, color: fg),
+                  const SizedBox(width: 6),
+                ],
+                Text(
+                  label,
+                  style: AppText.body(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+              ],
+            ),
+            if (sub != null)
+              Text(
+                sub!,
+                style: AppText.body(size: 11, color: AppColors.textDim),
+              ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Glass is used only where content scrolls beneath controls.

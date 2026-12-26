@@ -94,7 +94,7 @@ class DetailsStep extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _StepBtn(
-                  icon: Icons.remove_rounded,
+                  icon: AppIcons.minus,
                   onTap: draft.guests > 1
                       ? () => draft.setGuests(draft.guests - 1)
                       : null,
@@ -112,7 +112,7 @@ class DetailsStep extends StatelessWidget {
                   ),
                 ),
                 _StepBtn(
-                  icon: Icons.add_rounded,
+                  icon: AppIcons.plus,
                   onTap: draft.guests < 12
                       ? () => draft.setGuests(draft.guests + 1)
                       : null,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nocturne/core/theme/app_theme.dart';
 import 'package:nocturne/core/widgets/widgets.dart';
 import 'package:nocturne/data/models/venue.dart';
 import 'package:nocturne/features/booking/booking_draft.dart';
@@ -36,6 +37,7 @@ class _PreorderStepState extends State<PreorderStep> {
               separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (_, i) => Pill(
                 label: Club.categories[i],
+                icon: AppIcons.category(Club.categories[i]),
                 selected: _cat == i,
                 onTap: () => setState(() => _cat = i),
               ),
