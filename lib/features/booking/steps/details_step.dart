@@ -1,10 +1,12 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nocturne/core/theme/app_theme.dart';
 import 'package:nocturne/core/utils/format.dart';
 import 'package:nocturne/core/widgets/widgets.dart';
 import 'package:nocturne/data/models/catalog.dart';
 import 'package:nocturne/features/booking/booking_draft.dart';
+import 'package:nocturne/features/booking/widgets/event_note.dart';
+import 'package:nocturne/features/booking/widgets/form_section.dart';
+import 'package:nocturne/features/booking/widgets/guest_stepper.dart';
 import 'package:nocturne/features/booking/widgets/name_field.dart';
 
 class DetailsStep extends StatelessWidget {
@@ -28,102 +30,81 @@ class DetailsStep extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
           children: [
-            Text('RESERVATION NAME', style: AppText.label()),
-            NameField(draft: draft),
-            const SizedBox(height: 28),
-            Text('DATE', style: AppText.label()),
-            const SizedBox(height: 12),
-            SizedBox(
-              height: 92,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                itemCount: days.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 10),
-                itemBuilder: (_, i) => _DateChip(
-                  date: days[i],
-                  selected: sameDay(days[i], draft.date),
-                  hasEvent: catalog.eventOn(draft.club.id, days[i]) != null,
-                  onTap: () => draft.setDate(days[i]),
-                ),
-              ),
+            FormSection(
+              index: 0,
+              label: 'RESERVATION NAME',
+              child: NameField(draft: draft),
             ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 250),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: event == null
-                  ? const SizedBox(width: double.infinity)
-                  : Padding(
-                      padding: const EdgeInsets.only(top: 16),
-                      child: Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: '${event.title}  ',
-                              style: AppText.body(weight: FontWeight.w600),
-                            ),
-                            TextSpan(
-                              text: catalog.djNames(event),
-                              style: AppText.body(color: AppColors.textDim),
-                            ),
-                          ],
+            FormSection(
+              index: 1,
+              label: 'DATE',
+              trailing: '${monthName(draft.date)} ${draft.date.year}'
+                  .toUpperCase(),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 96,
+                    // Fade the right edge to hint that the row scrolls.
+                    child: ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (r) => const LinearGradient(
+                        colors: [
+                          Colors.white,
+                          Colors.white,
+                          Colors.transparent,
+                        ],
+                        stops: [0, 0.9, 1],
+                      ).createShader(r),
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        itemCount: days.length,
+                        separatorBuilder: (_, _) => const SizedBox(width: 10),
+                        itemBuilder: (_, i) => _DateChip(
+                          date: days[i],
+                          isToday: i == 0,
+                          selected: sameDay(days[i], draft.date),
+                          hasEvent:
+                              catalog.eventOn(draft.club.id, days[i]) != null,
+                          onTap: () => draft.setDate(days[i]),
                         ),
                       ),
                     ),
-            ),
-            const SizedBox(height: 28),
-            Text('ARRIVAL', style: AppText.label()),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final t in kTimeSlots)
-                  Pill(
-                    label: t,
-                    selected: draft.time == t,
-                    onTap: () => draft.setTime(t),
                   ),
-              ],
-            ),
-            const SizedBox(height: 28),
-            Text('GUESTS (INCLUDING YOU)', style: AppText.label()),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _StepBtn(
-                  icon: AppIcons.minus,
-                  onTap: draft.guests > 1
-                      ? () => draft.setGuests(draft.guests - 1)
-                      : null,
-                ),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  transitionBuilder: (c, a) => ScaleTransition(
-                    scale: a,
-                    child: FadeTransition(opacity: a, child: c),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOutCubic,
+                    alignment: Alignment.topCenter,
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 250),
+                      child: event == null
+                          ? const SizedBox(
+                              key: ValueKey('none'),
+                              width: double.infinity,
+                            )
+                          : Padding(
+                              key: ValueKey(event.id),
+                              padding: const EdgeInsets.only(top: 14),
+                              child: EventNote(
+                                event: event,
+                                club: draft.club,
+                                djNames: catalog.djNames(event),
+                              ),
+                            ),
+                    ),
                   ),
-                  child: Text(
-                    '${draft.guests}',
-                    key: ValueKey(draft.guests),
-                    style: AppText.display(72),
-                  ),
-                ),
-                _StepBtn(
-                  icon: AppIcons.plus,
-                  onTap: draft.guests < 12
-                      ? () => draft.setGuests(draft.guests + 1)
-                      : null,
-                ),
-              ],
-            ),
-            Center(
-              child: Text(
-                'Tables here seat $minCap–$maxCap guests.',
-                style: AppText.body(size: 12.5, color: AppColors.textDim),
+                ],
               ),
+            ),
+            FormSection(
+              index: 2,
+              label: 'ARRIVAL',
+              child: _TimeGrid(draft: draft),
+            ),
+            FormSection(
+              index: 3,
+              label: 'GUESTS (INCLUDING YOU)',
+              child: GuestStepper(draft: draft, minCap: minCap, maxCap: maxCap),
             ),
           ],
         );
@@ -132,15 +113,51 @@ class DetailsStep extends StatelessWidget {
   }
 }
 
+/// Arrival slots in three equal columns, each tagged Early / Peak / Late.
+class _TimeGrid extends StatelessWidget {
+  const _TimeGrid({required this.draft});
+  final BookingDraft draft;
+
+  static String _phase(String slot) {
+    final h = int.parse(slot.split(':')[0]);
+    if (h < 6) return 'Late';
+    return h < 22 ? 'Early' : 'Peak';
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, c) {
+      final width = (c.maxWidth - 20) / 3;
+      return Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          for (final t in kTimeSlots)
+            SizedBox(
+              width: width,
+              child: Pill(
+                label: t,
+                sub: _phase(t),
+                selected: draft.time == t,
+                onTap: () => draft.setTime(t),
+              ),
+            ),
+        ],
+      );
+    },
+  );
+}
+
 class _DateChip extends StatelessWidget {
   const _DateChip({
     required this.date,
+    required this.isToday,
     required this.selected,
     required this.hasEvent,
     required this.onTap,
   });
   final DateTime date;
-  final bool selected, hasEvent;
+  final bool isToday, selected, hasEvent;
   final VoidCallback onTap;
 
   @override
@@ -148,7 +165,7 @@ class _DateChip extends StatelessWidget {
     onTap: onTap,
     child: AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      width: 64,
+      width: 66,
       decoration: BoxDecoration(
         color: selected ? AppColors.accent.o(0.14) : Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadius.md),
@@ -167,9 +184,8 @@ class _DateChip extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            dayName(date).toUpperCase(),
+            isToday ? 'TODAY' : dayName(date).toUpperCase(),
             style: AppText.label(
-              size: 10,
               color: selected ? AppColors.text : AppColors.textDim,
             ),
           ),
@@ -184,35 +200,6 @@ class _DateChip extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    ),
-  );
-}
-
-class _StepBtn extends StatelessWidget {
-  const _StepBtn({required this.icon, required this.onTap});
-  final IconData icon;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => PressScale(
-    onTap: onTap == null
-        ? null
-        : () {
-            HapticFeedback.lightImpact();
-            onTap!();
-          },
-    child: AnimatedOpacity(
-      opacity: onTap == null ? 0.35 : 1,
-      duration: const Duration(milliseconds: 150),
-      child: Container(
-        width: 56,
-        height: 56,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: AppColors.line),
-        ),
-        child: Icon(icon),
       ),
     ),
   );

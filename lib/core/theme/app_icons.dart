@@ -14,6 +14,9 @@ abstract final class AppIcons {
   static const circle = PhosphorIconsLight.circle;
   static const star = PhosphorIconsFill.star;
   static const ticket = PhosphorIconsLight.ticket;
+  static const person = PhosphorIconsLight.user;
+  static const info = PhosphorIconsLight.info;
+  static const warning = PhosphorIconsFill.warning;
 
   // Bottom navigation (outline, filled when selected)
   static const discover = PhosphorIconsLight.compass;
