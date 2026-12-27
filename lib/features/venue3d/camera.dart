@@ -9,23 +9,31 @@ class OrbitCamera {
     required this.pitch,
     required this.distance,
     required this.target,
+    this.fov = defaultFov,
   });
-  double yaw, pitch, distance;
+  double yaw, pitch, distance, fov;
   Vec3 target;
 
-  static const double fov = 0.9;
+  static const double defaultFov = 0.9;
   static const double minDistance = 10,
       maxDistance = 46,
       minPitch = 0.38,
       maxPitch = 1.4;
 
-  OrbitCamera clone() =>
-      OrbitCamera(yaw: yaw, pitch: pitch, distance: distance, target: target);
+  OrbitCamera clone() => OrbitCamera(
+    yaw: yaw,
+    pitch: pitch,
+    distance: distance,
+    target: target,
+    fov: fov,
+  );
+
   void setFrom(OrbitCamera o) {
     yaw = o.yaw;
     pitch = o.pitch;
     distance = o.distance;
     target = o.target;
+    fov = o.fov;
   }
 }
 
@@ -51,7 +59,7 @@ class CameraFrame {
     final fwd = dir * -1.0;
     final right = fwd.cross(const Vec3(0, 1, 0)).normalized();
     final up = right.cross(fwd);
-    final focal = (size.height / 2) / math.tan(OrbitCamera.fov / 2);
+    final focal = (size.height / 2) / math.tan(cam.fov / 2);
     return CameraFrame._(
       pos,
       fwd,
@@ -63,16 +71,65 @@ class CameraFrame {
     );
   }
 
+  /// Nearest distance in front of the camera that is still drawn.
+  static const double near = 0.3;
+
   final Vec3 position, forward, right, up;
   final double focal, cx, cy;
 
   double depth(Vec3 p) => (p - position).dot(forward);
 
-  Offset project(Vec3 p) {
+  /// Position in camera space: x right, y up, z forward.
+  Vec3 _toCamera(Vec3 p) {
     final v = p - position;
-    final z = v.dot(forward);
-    final s = focal / (z < 0.01 ? 0.01 : z);
-    return Offset(cx + v.dot(right) * s, cy - v.dot(up) * s);
+    return Vec3(v.dot(right), v.dot(up), v.dot(forward));
+  }
+
+  Offset _screen(Vec3 c) =>
+      Offset(cx + c.x / c.z * focal, cy - c.y / c.z * focal);
+
+  Offset project(Vec3 p) {
+    final c = _toCamera(p);
+    final s = focal / (c.z < 0.01 ? 0.01 : c.z);
+    return Offset(cx + c.x * s, cy - c.y * s);
+  }
+
+  /// A polygon clipped to the near plane (Sutherland–Hodgman), so geometry
+  /// behind the camera never smears across the screen. Matters in first-person view.
+  List<Offset> projectClipped(List<Vec3> pts) {
+    final cs = [for (final p in pts) _toCamera(p)];
+    final out = <Vec3>[];
+    for (var i = 0; i < cs.length; i++) {
+      final a = cs[i], b = cs[(i + 1) % cs.length];
+      final aIn = a.z >= near, bIn = b.z >= near;
+      if (aIn) out.add(a);
+      if (aIn != bIn) {
+        final t = (near - a.z) / (b.z - a.z);
+        out.add(Vec3(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, near));
+      }
+    }
+    return [for (final c in out) _screen(c)];
+  }
+
+  /// A line segment clipped to the near plane, or null when entirely behind the camera.
+  (Offset, Offset)? projectSegment(Vec3 a, Vec3 b) {
+    var p = _toCamera(a), q = _toCamera(b);
+    if (p.z < near && q.z < near) return null;
+    Vec3 cut(Vec3 inside, Vec3 outside) {
+      final t = (near - inside.z) / (outside.z - inside.z);
+      return Vec3(
+        inside.x + (outside.x - inside.x) * t,
+        inside.y + (outside.y - inside.y) * t,
+        near,
+      );
+    }
+
+    if (p.z < near) {
+      p = cut(q, p);
+    } else if (q.z < near) {
+      q = cut(p, q);
+    }
+    return (_screen(p), _screen(q));
   }
 
   /// Intersect the ray through screen point [px] with the plane y = [y].

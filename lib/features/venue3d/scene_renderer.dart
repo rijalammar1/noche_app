@@ -26,7 +26,8 @@ class SceneRenderer {
   final Paint _paint = Paint();
 
   SceneProjection? _proj;
-  List<double>? _key;
+  List<double> _key = const [];
+  List<int> _seatKey = const [];
 
   static const _floorColor = Color(0xFF15131C);
 
@@ -49,26 +50,50 @@ class SceneRenderer {
     return best;
   }
 
-  SceneProjection _projectionFor(OrbitCamera cam, Size size) {
+  /// Guests to show per table: three at reserved/yours, your party at the selected table.
+  Map<String, int> _seatCounts(
+    Map<String, TableState> states,
+    int partySize,
+  ) => {
+    for (final t in scene.tables)
+      t.id: switch (states[t.id]) {
+        TableState.reserved || TableState.yours => 3,
+        TableState.selected => math.min(partySize, scene.seatCount[t.id] ?? 0),
+        _ => 0,
+      },
+  };
+
+  bool _same(List<num> a, List<num> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if ((a[i] - b[i]).abs() > 1e-4) return false;
+    }
+    return true;
+  }
+
+  SceneProjection _projectionFor(
+    OrbitCamera cam,
+    Size size,
+    Map<String, int> seats,
+  ) {
     final key = [
       cam.yaw,
       cam.pitch,
       cam.distance,
+      cam.fov,
       cam.target.x,
+      cam.target.y,
       cam.target.z,
       size.width,
       size.height,
     ];
-    final old = _key;
+    final seatKey = seats.values.toList();
     final cached = _proj;
-    if (cached != null &&
-        old != null &&
-        [for (var i = 0; i < key.length; i++) (key[i] - old[i]).abs() < 1e-4]
-            .every((same) => same)) {
+    if (cached != null && _same(key, _key) && _same(seatKey, _seatKey))
       return cached;
-    }
     _key = key;
-    return _proj = SceneProjection(scene, cam, size);
+    _seatKey = seatKey;
+    return _proj = SceneProjection(scene, cam, size, seats: seats);
   }
 
   void paint(
@@ -77,10 +102,11 @@ class SceneRenderer {
     OrbitCamera cam,
     double t,
     Map<String, TableState> states,
-    String? selectedId,
-  ) {
+    String? selectedId, {
+    int partySize = 4,
+  }) {
     if (size.isEmpty) return;
-    final proj = _projectionFor(cam, size);
+    final proj = _projectionFor(cam, size, _seatCounts(states, partySize));
     _light.update(t);
 
     drawBackdrop(canvas, size);
@@ -188,26 +214,30 @@ class SceneRenderer {
       sceneCyan,
       0.17,
     );
-    drawGlow(
-      canvas,
-      proj.ledScreen,
-      size.width * 0.7,
-      AppColors.accent,
-      0.16 + 0.05 * math.sin(t * 1.7),
-    );
-    drawGlow(
-      canvas,
-      proj.barScreen,
-      size.width * 0.38,
-      sceneCyan,
-      0.10 + 0.03 * math.sin(t * 1.1),
-    );
-    drawGlow(
-      canvas,
-      proj.danceScreen,
-      size.width * 0.5,
-      AppColors.accent,
-      0.09 + 0.04 * math.sin(t * 1.7),
-    );
+    final led = proj.ledScreen, bar = proj.barScreen, dance = proj.danceScreen;
+    if (led != null)
+      drawGlow(
+        canvas,
+        led,
+        size.width * 0.7,
+        AppColors.accent,
+        0.16 + 0.05 * math.sin(t * 1.7),
+      );
+    if (bar != null)
+      drawGlow(
+        canvas,
+        bar,
+        size.width * 0.38,
+        sceneCyan,
+        0.10 + 0.03 * math.sin(t * 1.1),
+      );
+    if (dance != null)
+      drawGlow(
+        canvas,
+        dance,
+        size.width * 0.5,
+        AppColors.accent,
+        0.09 + 0.04 * math.sin(t * 1.7),
+      );
   }
 }

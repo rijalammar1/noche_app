@@ -12,7 +12,10 @@ class Face {
     this.tableId,
     this.accent = false,
     this.phase = 0,
+    this.seatTable,
+    this.seatIndex,
   }) : center = _avg(pts);
+
   final List<Vec3> pts;
   final Vec3 normal;
   final Rgb base;
@@ -21,6 +24,22 @@ class Face {
   final bool accent; // colour comes from the table's live state
   final double phase;
   final Vec3 center;
+
+  /// Set on guests sitting at a table: drawn only while that seat is occupied.
+  final String? seatTable;
+  final int? seatIndex;
+
+  Face copyWithSeat(String table, int index) => Face(
+    pts,
+    normal,
+    base,
+    neon: neon,
+    tableId: tableId,
+    accent: accent,
+    phase: phase,
+    seatTable: table,
+    seatIndex: index,
+  );
 
   static Vec3 _avg(List<Vec3> p) {
     var x = 0.0, y = 0.0, z = 0.0;

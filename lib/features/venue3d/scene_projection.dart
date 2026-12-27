@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -7,8 +8,6 @@ import 'package:nocturne/features/venue3d/geometry.dart';
 import 'package:nocturne/features/venue3d/math3d.dart';
 import 'package:nocturne/features/venue3d/venue_scene.dart';
 
-import 'dart:math' as math;
-
 /// Contact shadow on the floor: a dark core plus a wider soft edge.
 class ShadowPaths {
   const ShadowPaths(this.inner, this.outer);
@@ -17,11 +16,15 @@ class ShadowPaths {
 
 double ringRadius(VenueTable t) => t.isBooth ? 2.3 : 1.45;
 
+/// A floor polygon as a screen path, clipped at the near plane so geometry
+/// behind the camera cannot smear across the view.
 Path projectPolygon(CameraFrame f, List<Vec3> pts) {
+  final screen = f.projectClipped(pts);
   final path = Path();
-  for (var i = 0; i < pts.length; i++) {
-    final o = f.project(pts[i]);
-    i == 0 ? path.moveTo(o.dx, o.dy) : path.lineTo(o.dx, o.dy);
+  if (screen.length < 3) return path;
+  path.moveTo(screen.first.dx, screen.first.dy);
+  for (var i = 1; i < screen.length; i++) {
+    path.lineTo(screen[i].dx, screen[i].dy);
   }
   return path..close();
 }
@@ -37,24 +40,27 @@ Path projectRing(CameraFrame f, double x, double z, double r, [int n = 28]) =>
         ),
     ]);
 
-/// Everything that depends only on the camera: culled and depth-sorted faces,
-/// projected vertices, floor paths, rings and label anchors. Built once per
-/// camera position and reused while only the animation time changes.
+/// Everything that depends only on the camera and on who is seated where:
+/// culled and depth-sorted faces, projected vertices, floor paths, rings and
+/// label anchors. Built once and reused while only the animation time changes.
 class SceneProjection {
-  SceneProjection(this.scene, OrbitCamera cam, Size size)
+  SceneProjection(this.scene, OrbitCamera cam, Size size, {required this.seats})
     : frame = CameraFrame(cam, size) {
     _projectSolids(cam.distance);
     _projectDanceTiles();
     _projectGround();
     _projectShadows();
     _projectTables();
-    ledScreen = frame.project(const Vec3(0, 2.6, -14.7));
-    barScreen = frame.project(const Vec3(10.4, 1, 4));
-    danceScreen = frame.project(const Vec3(0, 0, -7.5));
+    ledScreen = _anchor(const Vec3(0, 2.6, -14.7));
+    barScreen = _anchor(const Vec3(10.4, 1, 4));
+    danceScreen = _anchor(const Vec3(0, 0, -7.5));
   }
 
   final VenueScene scene;
   final CameraFrame frame;
+
+  /// Guests shown per table id; seats beyond this count stay empty.
+  final Map<String, int> seats;
 
   // Solids, back to front.
   late final List<Face> faces;
@@ -77,26 +83,34 @@ class SceneProjection {
   late final List<String> labelOrder; // far to near
   final List<(String, Offset)> sceneLabels = [];
 
-  // Screen anchors for the ambient glows.
-  late final Offset ledScreen, barScreen, danceScreen;
+  /// Screen anchors for the ambient glows; null when behind the camera.
+  late final Offset? ledScreen, barScreen, danceScreen;
+
+  Offset? _anchor(Vec3 p) => frame.depth(p) < 0.5 ? null : frame.project(p);
+
+  bool _inFront(Face face) =>
+      face.pts.every((p) => frame.depth(p) >= CameraFrame.near);
 
   void _projectSolids(double distance) {
     final visible = <Face>[], depths = <double>[];
     for (final face in scene.solids) {
-      if (face.normal.dot(frame.position - face.center) <= 0) {
+      final seat = face.seatTable;
+      if (seat != null && (seats[seat] ?? 0) <= face.seatIndex!)
+        continue; // empty seat
+      if (face.normal.dot(frame.position - face.center) <= 0)
         continue; // back-facing
-      }
-      final d = frame.depth(face.center);
-      if (d < 1.0) continue;
+      if (!_inFront(face)) continue;
       visible.add(face);
-      depths.add(d);
+      depths.add(frame.depth(face.center));
     }
     final order = List<int>.generate(visible.length, (i) => i)
       ..sort((a, b) => depths[b].compareTo(depths[a]));
     faces = [for (final i in order) visible[i]];
 
-    // Faces beyond the focus distance fade toward the backdrop.
-    final near = distance * 0.85, span = distance * 1.1;
+    // Faces beyond the focus distance fade toward the backdrop. In first person
+    // the camera distance is tiny, so use a fixed reference instead.
+    final ref = distance < 5 ? 30.0 : distance;
+    final near = ref * 0.85, span = ref * 1.1;
     fog = Float32List.fromList([
       for (final i in order)
         ((depths[i] - near) / span).clamp(0.0, 1.0).toDouble() * 0.6,
@@ -130,8 +144,11 @@ class SceneProjection {
     final pos = Float32List(tiles.length * 8);
     final idx = Uint16List(tiles.length * 6);
     for (var i = 0; i < tiles.length; i++) {
+      final pts = tiles[i].pts;
+      // A tile partly behind the camera collapses to a point (zero-area triangles).
+      final ok = pts.every((p) => frame.depth(p) >= CameraFrame.near);
       for (var k = 0; k < 4; k++) {
-        final o = frame.project(tiles[i].pts[k]);
+        final o = ok ? frame.project(pts[k]) : Offset.zero;
         pos[i * 8 + k * 2] = o.dx;
         pos[i * 8 + k * 2 + 1] = o.dy;
       }
@@ -157,10 +174,11 @@ class SceneProjection {
     ]);
     final path = Path();
     void line(Vec3 a, Vec3 b) {
-      final p = frame.project(a), q = frame.project(b);
+      final seg = frame.projectSegment(a, b);
+      if (seg == null) return;
       path
-        ..moveTo(p.dx, p.dy)
-        ..lineTo(q.dx, q.dy);
+        ..moveTo(seg.$1.dx, seg.$1.dy)
+        ..lineTo(seg.$2.dx, seg.$2.dy);
     }
 
     for (var x = -12.0; x <= 12.0; x += 3) {

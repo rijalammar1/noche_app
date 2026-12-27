@@ -17,6 +17,7 @@ abstract final class AppIcons {
   static const person = PhosphorIconsLight.user;
   static const info = PhosphorIconsLight.info;
   static const warning = PhosphorIconsFill.warning;
+  static const eye = PhosphorIconsLight.eye;
 
   // Bottom navigation (outline, filled when selected)
   static const discover = PhosphorIconsLight.compass;

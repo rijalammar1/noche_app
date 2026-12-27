@@ -33,11 +33,15 @@ final Map<String, OrbitCamera> cameraPresets = {
 };
 
 /// Camera motion: the visible camera [cam] is critically damped toward [goal].
-/// Gestures, presets and table focus only move the goal, so they all share one
-/// easing path.
+/// Gestures, presets, table focus and first-person view only move the goal, so
+/// they all share one easing path.
 class CameraRig {
   /// Seconds of slow easing at the start, so the camera visibly flies in.
   static const flyInSeconds = 1.6;
+
+  static const _stageLook = Vec3(0, 1.7, -13);
+  static const _eyeHeight = 1.3;
+  static const _povFov = 1.2;
 
   // Starts high and far, then eases down to the Overview preset (the goal).
   final OrbitCamera cam = OrbitCamera(
@@ -48,6 +52,11 @@ class CameraRig {
   );
   final OrbitCamera goal = cameraPresets['Overview']!.clone();
 
+  /// True while looking from a seat at a table.
+  bool pov = false;
+  Vec3 _eye = const Vec3(0, _eyeHeight, 0);
+  double _povYaw = 0;
+  OrbitCamera? _saved;
   double _lastScale = 1, _lastRotation = 0;
 
   /// Advances the camera by [dt] seconds; [time] is seconds since the viewer started.
@@ -60,14 +69,59 @@ class CameraRig {
     cam.yaw += (goal.yaw - cam.yaw) * k;
     cam.pitch += (goal.pitch - cam.pitch) * k;
     cam.distance += (goal.distance - cam.distance) * k;
+    cam.fov += (goal.fov - cam.fov) * k;
     cam.target = Vec3.lerp(cam.target, goal.target, k);
   }
 
-  void applyPreset(String name) => goal.setFrom(cameraPresets[name]!);
+  void applyPreset(String name) {
+    exitPov();
+    goal.setFrom(cameraPresets[name]!);
+  }
 
   void focusTable(VenueTable t) {
+    if (pov) return;
     goal.target = Vec3(t.x * 0.85, 0, t.z * 0.85);
     goal.distance = math.min(goal.distance, 24);
+  }
+
+  /// Sit at [t] (on the side facing away from the stage) and look at the stage.
+  void enterPov(VenueTable t) {
+    _saved ??= goal.clone();
+    pov = true;
+    final away = Vec3(t.x, 0, t.z + 13).normalized(); // stage -> table
+    _eye = Vec3(t.x + away.x * 0.9, _eyeHeight, t.z + away.z * 0.9);
+    final f = (_stageLook - _eye).normalized();
+    _povYaw = _nearestAngle(math.atan2(-f.x, -f.z));
+    goal.yaw = _povYaw;
+    goal.pitch = math.asin(-f.y);
+    goal.distance = 0.5;
+    goal.fov = _povFov;
+    _syncPovTarget();
+  }
+
+  void exitPov() {
+    if (!pov) return;
+    pov = false;
+    goal.setFrom(_saved ?? cameraPresets['Overview']!);
+    _saved = null;
+  }
+
+  /// The same angle as [a], shifted by whole turns to be closest to the camera's yaw.
+  double _nearestAngle(double a) {
+    var d = (a - cam.yaw) % (2 * math.pi);
+    if (d > math.pi) d -= 2 * math.pi;
+    return cam.yaw + d;
+  }
+
+  /// In first person the eye stays put; the look target is derived from yaw and pitch.
+  void _syncPovTarget() {
+    final y = goal.yaw, p = goal.pitch;
+    final f = Vec3(
+      -math.cos(p) * math.sin(y),
+      -math.sin(p),
+      -math.cos(p) * math.cos(y),
+    );
+    goal.target = _eye + f * goal.distance;
   }
 
   void beginGesture() {
@@ -75,8 +129,13 @@ class CameraRig {
     _lastRotation = 0;
   }
 
-  /// One finger orbits; two fingers zoom, twist and pan.
+  /// Orbit view: one finger orbits; two fingers zoom, twist and pan.
+  /// First person: any drag looks around.
   void updateGesture(ScaleUpdateDetails d) {
+    if (pov) {
+      _look(d.focalPointDelta);
+      return;
+    }
     if (d.pointerCount >= 2) {
       final ds = d.scale / _lastScale;
       _lastScale = d.scale;
@@ -92,6 +151,14 @@ class CameraRig {
           .clamp(OrbitCamera.minPitch, OrbitCamera.maxPitch)
           .toDouble();
     }
+  }
+
+  void _look(Offset delta) {
+    goal.yaw = (goal.yaw + delta.dx * 0.006)
+        .clamp(_povYaw - 1.3, _povYaw + 1.3)
+        .toDouble();
+    goal.pitch = (goal.pitch - delta.dy * 0.004).clamp(-0.6, 0.45).toDouble();
+    _syncPovTarget();
   }
 
   void _pan(Offset delta) {

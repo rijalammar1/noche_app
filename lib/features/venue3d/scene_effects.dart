@@ -72,6 +72,8 @@ void drawVignette(Canvas canvas, Size size) => canvas.drawRect(
 );
 
 /// Additive light cone from [origin] down to a spot on the floor at [target].
+/// Additive light cone from [origin] down to a spot on the floor at [target].
+/// Skipped when any end is behind the camera (first-person view).
 void drawBeam(
   Canvas canvas,
   CameraFrame f,
@@ -80,9 +82,10 @@ void drawBeam(
   Color color,
   double alpha,
 ) {
-  final o = f.project(origin);
-  final a = f.project(target + const Vec3(-1.1, 0, 0));
-  final b = f.project(target + const Vec3(1.1, 0, 0));
+  final left = target + const Vec3(-1.1, 0, 0),
+      right = target + const Vec3(1.1, 0, 0);
+  if ([origin, left, right].any((p) => f.depth(p) < 0.5)) return;
+  final o = f.project(origin), a = f.project(left), b = f.project(right);
   final path = Path()
     ..moveTo(o.dx, o.dy)
     ..lineTo(a.dx, a.dy)
