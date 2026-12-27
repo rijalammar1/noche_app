@@ -2,11 +2,11 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/data/models/venue_table.dart';
-import 'package:nocturne/features/venue3d/camera.dart';
-import 'package:nocturne/features/venue3d/geometry.dart';
-import 'package:nocturne/features/venue3d/math3d.dart';
-import 'package:nocturne/features/venue3d/venue_scene.dart';
+import 'package:noche/data/models/venue_table.dart';
+import 'package:noche/features/venue3d/camera.dart';
+import 'package:noche/features/venue3d/geometry.dart';
+import 'package:noche/features/venue3d/math3d.dart';
+import 'package:noche/features/venue3d/venue_scene.dart';
 
 /// Contact shadow on the floor: a dark core plus a wider soft edge.
 class ShadowPaths {

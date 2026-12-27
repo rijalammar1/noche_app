@@ -1,11 +1,11 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/app_scope.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/features/discover/discover_page.dart';
-import 'package:nocturne/features/events/events_page.dart';
-import 'package:nocturne/features/reservations/reservations_page.dart';
+import 'package:noche/core/app_scope.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/features/discover/discover_page.dart';
+import 'package:noche/features/events/events_page.dart';
+import 'package:noche/features/reservations/reservations_page.dart';
 
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key});

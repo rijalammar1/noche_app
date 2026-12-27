@@ -1,7 +1,7 @@
 import 'package:flutter/painting.dart' show Color;
-import 'package:nocturne/core/media/unsplash.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/data/models/event.dart';
+import 'package:noche/core/media/unsplash.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/data/models/event.dart';
 
 // (id, name, genre, hometown, colour, bio)
 const _djRows = [

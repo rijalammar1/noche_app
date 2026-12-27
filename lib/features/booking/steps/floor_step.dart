@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/data/availability_controller.dart';
-import 'package:nocturne/data/models/venue_table.dart';
-import 'package:nocturne/features/booking/booking_draft.dart';
-import 'package:nocturne/features/booking/widgets/table_info_card.dart';
-import 'package:nocturne/features/venue3d/venue_viewer.dart';
-import 'package:nocturne/features/venue3d/viewer_controller.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/data/availability_controller.dart';
+import 'package:noche/data/models/venue_table.dart';
+import 'package:noche/features/booking/booking_draft.dart';
+import 'package:noche/features/booking/widgets/table_info_card.dart';
+import 'package:noche/features/venue3d/venue_viewer.dart';
+import 'package:noche/features/venue3d/viewer_controller.dart';
 
 class FloorStep extends StatefulWidget {
   const FloorStep({super.key, required this.draft, required this.availability});

@@ -1,10 +1,10 @@
 import 'package:flutter/painting.dart' show Color;
-import 'package:nocturne/core/media/unsplash.dart';
-import 'package:nocturne/data/mock/floor_plan.dart';
-import 'package:nocturne/data/mock/lineup_data.dart';
-import 'package:nocturne/data/mock/menu_data.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/data/models/venue.dart';
+import 'package:noche/core/media/unsplash.dart';
+import 'package:noche/data/mock/floor_plan.dart';
+import 'package:noche/data/mock/lineup_data.dart';
+import 'package:noche/data/mock/menu_data.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/data/models/venue.dart';
 
 Catalog buildCatalog() => Catalog(
   clubs: [

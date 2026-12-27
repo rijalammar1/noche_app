@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/app_scope.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/booking.dart';
+import 'package:noche/core/app_scope.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/booking.dart';
 
 class ConfirmationPage extends StatefulWidget {
   const ConfirmationPage({super.key, required this.booking});

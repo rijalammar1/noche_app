@@ -1,4 +1,4 @@
-name: nocturne
+name: noche
 description: "Premium nightlife table booking with an interactive 3D floor plan."
 publish_to: "none"
 
@@ -44,13 +44,13 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
   image_path: assets/icon/icon.png
-  adaptive_icon_background: "#0A090E"
+  adaptive_icon_background: "#080F0F"
   adaptive_icon_foreground: assets/icon/icon_fg.png
 
 # Splash screen: `dart run flutter_native_splash:create`
 flutter_native_splash:
-  color: "#0A090E"
+  color: "#080F0F"
   image: assets/icon/splash.png
   android_12:
-    color: "#0A090E"
+    color: "#080F0F"
     image: assets/icon/splash.png

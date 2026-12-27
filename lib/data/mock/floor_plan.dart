@@ -1,4 +1,4 @@
-import 'package:nocturne/data/models/venue_table.dart';
+import 'package:noche/data/models/venue_table.dart';
 
 /// One floor plan shared by all venues; minimum spend scales per club.
 List<VenueTable> buildTables(double factor) {

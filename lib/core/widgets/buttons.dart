@@ -2,8 +2,8 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/motion.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/motion.dart';
 
 /// Tactile press feedback: scale + light haptic.
 class PressScale extends StatefulWidget {
@@ -92,13 +92,13 @@ class PrimaryButton extends StatelessWidget {
               : const [],
         ),
         child: loading
-            ? const EqualizerLoader()
+            ? const EqualizerLoader(color: AppColors.bg)
             : Text(
                 label,
                 style: AppText.body(
                   size: 15,
                   weight: FontWeight.w600,
-                  color: enabled ? Colors.white : AppColors.textDim,
+                  color: enabled ? AppColors.bg : AppColors.textDim,
                 ),
               ),
       ),

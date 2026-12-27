@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
+import 'package:noche/core/theme/app_theme.dart';
 
 /// A row separated from the next one by a hairline.
 class HairlineRow extends StatelessWidget {

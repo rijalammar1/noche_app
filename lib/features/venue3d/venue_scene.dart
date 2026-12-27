@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui' show Offset;
 
-import 'package:nocturne/data/models/venue_table.dart';
-import 'package:nocturne/features/venue3d/geometry.dart';
-import 'package:nocturne/features/venue3d/math3d.dart';
-import 'package:nocturne/features/venue3d/people.dart';
+import 'package:noche/data/models/venue_table.dart';
+import 'package:noche/features/venue3d/geometry.dart';
+import 'package:noche/features/venue3d/math3d.dart';
+import 'package:noche/features/venue3d/people.dart';
 
 class SceneLabel {
   const SceneLabel(this.text, this.at);
@@ -12,15 +12,15 @@ class SceneLabel {
   final Vec3 at;
 }
 
-const _stage = Rgb(66, 62, 82);
-const _dark = Rgb(58, 55, 74);
-const _metal = Rgb(96, 94, 112);
-const _leather = Rgb(104, 70, 100);
-const _leatherLight = Rgb(128, 90, 120);
-const _barBody = Rgb(62, 58, 78);
-const _barTop = Rgb(140, 112, 86);
-const _rose = Rgb(255, 70, 150);
-const _cyan = Rgb(70, 210, 255);
+const _stage = Rgb(52, 66, 62);
+const _dark = Rgb(44, 58, 54);
+const _metal = Rgb(96, 112, 106);
+const _leather = Rgb(46, 84, 70);
+const _leatherLight = Rgb(70, 116, 96);
+const _barBody = Rgb(46, 60, 56);
+const _barTop = Rgb(120, 128, 110);
+const _neon = Rgb(22, 227, 101);
+const _cool = Rgb(190, 240, 215);
 const _gold = Rgb(200, 160, 90);
 
 /// Static venue geometry. Built once per venue; the renderer only re-projects.
@@ -81,7 +81,7 @@ class VenueScene {
       solids,
       at: const Vec3(0, 0.82, -12.78),
       size: const Vec3(3.6, 0.3, 0.04),
-      color: _cyan,
+      color: _cool,
       neon: true,
     );
     Geo.box(
@@ -94,7 +94,7 @@ class VenueScene {
       solids,
       at: const Vec3(0, 0.9, -14.72),
       size: const Vec3(10, 3.4, 0.05),
-      color: _rose,
+      color: _neon,
       neon: true,
       maxTile: 1.0,
     );
@@ -127,7 +127,7 @@ class VenueScene {
       solids,
       at: const Vec3(10.05, 0.2, 4),
       size: const Vec3(0.05, 0.1, 13.6),
-      color: _cyan,
+      color: _cool,
       neon: true,
     );
     Geo.box(
@@ -140,7 +140,7 @@ class VenueScene {
       solids,
       at: const Vec3(11.46, 1.5, 4),
       size: const Vec3(0.04, 0.06, 13),
-      color: _cyan,
+      color: _cool,
       neon: true,
     );
     shadows.add(Blob.rect(10.9, 4, 2.6, 14.8));
@@ -170,7 +170,7 @@ class VenueScene {
       solids,
       at: const Vec3(0, 3.2, 14.6),
       size: const Vec3(4, 0.18, 0.4),
-      color: _rose,
+      color: _neon,
       neon: true,
     );
   }

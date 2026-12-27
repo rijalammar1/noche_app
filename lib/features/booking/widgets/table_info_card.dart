@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/venue_table.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/venue_table.dart';
 
 /// Estimated feel of a table from where it sits (0..1 each).
 class _Vibe {

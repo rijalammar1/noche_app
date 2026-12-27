@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/data/models/booking.dart';
-import 'package:nocturne/data/models/venue.dart';
-import 'package:nocturne/data/models/venue_table.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/data/models/booking.dart';
+import 'package:noche/data/models/venue.dart';
+import 'package:noche/data/models/venue_table.dart';
 
 const kTimeSlots = ['20:00', '21:00', '22:00', '23:00', '00:00', '01:00'];
 

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/data/models/venue.dart';
-import 'package:nocturne/features/booking/booking_flow_page.dart';
-import 'package:nocturne/features/club/widgets/club_header.dart';
-import 'package:nocturne/features/club/widgets/club_sections.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/data/models/venue.dart';
+import 'package:noche/features/booking/booking_flow_page.dart';
+import 'package:noche/features/club/widgets/club_header.dart';
+import 'package:noche/features/club/widgets/club_sections.dart';
 
 class ClubDetailPage extends StatefulWidget {
   const ClubDetailPage({super.key, required this.club, required this.catalog});

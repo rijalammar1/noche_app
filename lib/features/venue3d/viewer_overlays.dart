@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/venue_table.dart';
-import 'package:nocturne/features/venue3d/camera_rig.dart';
-import 'package:nocturne/features/venue3d/table_visuals.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/venue_table.dart';
+import 'package:noche/features/venue3d/camera_rig.dart';
+import 'package:noche/features/venue3d/table_visuals.dart';
 
 /// Row of camera shortcuts (Overview, Stage, VIP, Bar).
 class CameraPresetBar extends StatelessWidget {

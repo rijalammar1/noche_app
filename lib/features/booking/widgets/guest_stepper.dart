@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/features/booking/booking_draft.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/features/booking/booking_draft.dart';
 
 /// Party size stepper, with a warning when no table can seat the group.
 class GuestStepper extends StatelessWidget {

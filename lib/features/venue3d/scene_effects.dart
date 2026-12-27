@@ -3,14 +3,14 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/features/venue3d/camera.dart';
-import 'package:nocturne/features/venue3d/geometry.dart';
-import 'package:nocturne/features/venue3d/math3d.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/features/venue3d/camera.dart';
+import 'package:noche/features/venue3d/geometry.dart';
+import 'package:noche/features/venue3d/math3d.dart';
 
-const sceneCyan = Color(0xFF46D2FF);
-const _tileA = Rgb(255, 60, 140);
-const _tileB = Rgb(90, 90, 255);
+const sceneCyan = Color(0xFFBEF0D7);
+const _tileA = Rgb(22, 227, 101);
+const _tileB = Rgb(190, 240, 215);
 
 /// Animated colours for the dance-floor tiles (4 vertices per tile).
 Int32List danceFloorColors(List<FloorTile> tiles, double t) {
@@ -22,7 +22,7 @@ Int32List danceFloorColors(List<FloorTile> tiles, double t) {
         0.08 +
         0.34 * (0.5 + 0.5 * math.sin(t * 2.1 + tile.cx * 0.9 - tile.cz * 0.6));
     final m = _tileA.mix(_tileB, w);
-    final col = packRgb(21 + m.r * k, 19 + m.g * k, 28 + m.b * k);
+    final col = packRgb(8 + m.r * k, 15 + m.g * k, 15 + m.b * k);
     for (var v = 0; v < 4; v++) {
       colors[i * 4 + v] = col;
     }
@@ -54,7 +54,7 @@ void drawBackdrop(Canvas canvas, Size size) => canvas.drawRect(
     ..shader = ui.Gradient.radial(
       Offset(size.width / 2, size.height * 0.42),
       size.longestSide * 0.75,
-      const [Color(0xFF17131F), AppColors.bg],
+      const [Color(0xFF0E1C1A), AppColors.bg],
       const [0.0, 1.0],
     ),
 );

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:nocturne/features/venue3d/math3d.dart';
+import 'package:noche/features/venue3d/math3d.dart';
 
 class OrbitCamera {
   OrbitCamera({

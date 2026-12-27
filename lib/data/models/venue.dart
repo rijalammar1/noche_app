@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/painting.dart' show Color;
-import 'package:nocturne/data/models/venue_table.dart';
+import 'package:noche/data/models/venue_table.dart';
 
 class MenuItem {
   const MenuItem(

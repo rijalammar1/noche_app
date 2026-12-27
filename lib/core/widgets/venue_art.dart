@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
+import 'package:noche/core/theme/app_theme.dart';
 
 /// Procedural artwork (no image assets): soft colored glows + laser lines.
 /// [animated] drifts the glows slowly; used only on hero surfaces.

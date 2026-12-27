@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/venue_art.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/venue_art.dart';
 
 /// Reusable network image for posters and covers.
 ///

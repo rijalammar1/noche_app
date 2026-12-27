@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/app_image.dart';
-import 'package:nocturne/data/models/event.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/app_image.dart';
+import 'package:noche/data/models/event.dart';
 
 class DjAvatar extends StatelessWidget {
   const DjAvatar({super.key, required this.dj, this.size = 76});

@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/app_scope.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/features/discover/widgets/discover_hero.dart';
-import 'package:nocturne/features/discover/widgets/discover_skeleton.dart';
-import 'package:nocturne/features/discover/widgets/dj_row.dart';
-import 'package:nocturne/features/discover/widgets/venue_carousel.dart';
-import 'package:nocturne/features/events/event_row.dart';
+import 'package:noche/core/app_scope.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/features/discover/widgets/discover_hero.dart';
+import 'package:noche/features/discover/widgets/discover_skeleton.dart';
+import 'package:noche/features/discover/widgets/dj_row.dart';
+import 'package:noche/features/discover/widgets/venue_carousel.dart';
+import 'package:noche/features/discover/widgets/week_timeline.dart';
+import 'package:noche/features/events/event_row.dart';
 
 class DiscoverPage extends StatefulWidget {
   const DiscoverPage({super.key});
@@ -60,16 +61,18 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final deps = AppScope.of(context);
-    final week = catalog.events.take(5).toList();
+    final week = catalog.events
+        .where((e) => e.id != catalog.heroEvent.id)
+        .take(5)
+        .toList();
     return CustomScrollView(
       controller: scroll,
       physics: const BouncingScrollPhysics(),
       slivers: [
         SliverToBoxAdapter(
-          child: DiscoverHero(
-            event: catalog.heroEvent,
-            catalog: catalog,
-            scroll: scroll,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: WeekTimeline(events: week, catalog: catalog),
           ),
         ),
         _header(

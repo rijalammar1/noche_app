@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:nocturne/app.dart';
-import 'package:nocturne/core/app_scope.dart';
+import 'package:noche/app.dart';
+import 'package:noche/core/app_scope.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

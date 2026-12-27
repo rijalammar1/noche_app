@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/app_image.dart';
-import 'package:nocturne/core/widgets/poster_hero.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/venue.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/app_image.dart';
+import 'package:noche/core/widgets/poster_hero.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/venue.dart';
 
 /// Collapsing poster header with the club name.
 class ClubSliverHeader extends StatelessWidget {

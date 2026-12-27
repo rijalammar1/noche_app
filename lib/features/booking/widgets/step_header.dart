@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
+import 'package:noche/core/theme/app_theme.dart';
 
 /// Back button, step title and a four-segment progress bar.
 class StepHeader extends StatelessWidget {

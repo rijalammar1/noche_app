@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/app_scope.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/features/home/home_shell.dart';
+import 'package:noche/core/app_scope.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/features/home/home_shell.dart';
 
 class NocturneApp extends StatelessWidget {
   const NocturneApp({super.key, required this.deps});

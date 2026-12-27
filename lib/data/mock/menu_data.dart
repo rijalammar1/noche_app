@@ -1,4 +1,4 @@
-import 'package:nocturne/data/models/venue.dart';
+import 'package:noche/data/models/venue.dart';
 
 // (id, name, description, category, base price). Item "c1" takes the club's signature name.
 const _menuRows = [

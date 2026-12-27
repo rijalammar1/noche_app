@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/app_scope.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/features/events/event_row.dart';
+import 'package:noche/core/app_scope.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/features/events/event_row.dart';
 
 class EventsPage extends StatefulWidget {
   const EventsPage({super.key});

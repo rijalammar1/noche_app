@@ -1,19 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
-export 'package:nocturne/core/theme/app_icons.dart';
+export 'package:noche/core/theme/app_icons.dart';
 
 abstract final class AppColors {
-  static const bg = Color(0xFF0A090E);
-  static const surface = Color(0xFF131219);
-  static const surfaceHigh = Color(0xFF1B1A23);
-  static const line = Color(0x1FFFFFFF);
-  static const text = Color(0xFFF2EFE9);
-  static const textDim = Color(0xFF9A96A3);
-  static const accent = Color(0xFFFF4D8D); // neon rose: interaction + selection
-  static const gold = Color(0xFFD8B26E); // premium: prices, "yours"
-  static const mint = Color(0xFF4DF0C0); // availability
+  static const bg = Color(0xFF080F0F);
+  static const surface = Color(0xFF0F1818);
+  static const surfaceHigh = Color(0xFF172322);
+  static const line = Color(0x1FF1F7F3);
+  static const text = Color(0xFFF1F7F3);
+  static const textDim = Color(0xFF8DA19B);
+  static const accent = Color(
+    0xFF16E365,
+  ); // neon green: interaction, prices, "go"
   static const amber = Color(0xFFFFB347); // held
   static const danger = Color(0xFFE5484D); // reserved / destructive
+
+  // Older names, kept so existing code keeps compiling. Both are the accent now.
+  static const gold = accent;
+  static const mint = accent;
 }
 
 /// Tight corners + hairlines read like a printed club flyer, not a template.

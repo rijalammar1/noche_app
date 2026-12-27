@@ -1,5 +1,5 @@
-import 'package:nocturne/data/mock_data.dart';
-import 'package:nocturne/data/models/catalog.dart';
+import 'package:noche/data/mock_data.dart';
+import 'package:noche/data/models/catalog.dart';
 
 /// Simulates a network fetch so skeleton screens are real, not decorative.
 /// Replace [_load] with an API call; nothing else needs to change.

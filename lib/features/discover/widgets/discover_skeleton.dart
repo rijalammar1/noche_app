@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
+import 'package:noche/core/widgets/widgets.dart';
 
 class DiscoverSkeleton extends StatelessWidget {
   const DiscoverSkeleton({super.key});

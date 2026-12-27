@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/data/models/venue_table.dart';
-import 'package:nocturne/features/venue3d/scene_projection.dart';
-import 'package:nocturne/features/venue3d/table_visuals.dart';
-import 'package:nocturne/features/venue3d/venue_scene.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/data/models/venue_table.dart';
+import 'package:noche/features/venue3d/scene_projection.dart';
+import 'package:noche/features/venue3d/table_visuals.dart';
+import 'package:noche/features/venue3d/venue_scene.dart';
 
 /// Screen-space table markers: floor rings, zone labels and tappable chips.
 class TableOverlay {
@@ -108,7 +108,7 @@ class TableOverlay {
       selected ? '$id · ${scene.byId[id]!.capacity}' : id,
       TextStyle(
         color: selected
-            ? Colors.white
+            ? AppColors.bg
             : stateColor(st).o(st == TableState.reserved ? 0.8 : 1),
         fontSize: selected ? 11.5 : 10.5,
         fontWeight: FontWeight.w700,

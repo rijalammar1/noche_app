@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/utils/transitions.dart';
-import 'package:nocturne/core/widgets/app_image.dart';
-import 'package:nocturne/core/widgets/outlined_numeral.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/data/models/event.dart';
-import 'package:nocturne/features/booking/booking_flow_page.dart';
-import 'package:nocturne/features/events/event_detail_page.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/utils/transitions.dart';
+import 'package:noche/core/widgets/app_image.dart';
+import 'package:noche/core/widgets/outlined_numeral.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/data/models/event.dart';
+import 'package:noche/features/booking/booking_flow_page.dart';
+import 'package:noche/features/events/event_detail_page.dart';
 
 class DiscoverHero extends StatelessWidget {
   const DiscoverHero({

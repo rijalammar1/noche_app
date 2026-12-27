@@ -2,16 +2,16 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/data/models/venue_table.dart';
-import 'package:nocturne/features/venue3d/camera.dart';
-import 'package:nocturne/features/venue3d/math3d.dart';
-import 'package:nocturne/features/venue3d/scene_effects.dart';
-import 'package:nocturne/features/venue3d/scene_lighting.dart';
-import 'package:nocturne/features/venue3d/scene_projection.dart';
-import 'package:nocturne/features/venue3d/table_overlay.dart';
-import 'package:nocturne/features/venue3d/table_visuals.dart';
-import 'package:nocturne/features/venue3d/venue_scene.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/data/models/venue_table.dart';
+import 'package:noche/features/venue3d/camera.dart';
+import 'package:noche/features/venue3d/math3d.dart';
+import 'package:noche/features/venue3d/scene_effects.dart';
+import 'package:noche/features/venue3d/scene_lighting.dart';
+import 'package:noche/features/venue3d/scene_projection.dart';
+import 'package:noche/features/venue3d/table_overlay.dart';
+import 'package:noche/features/venue3d/table_visuals.dart';
+import 'package:noche/features/venue3d/venue_scene.dart';
 
 /// Small software 3D renderer on top of Canvas.drawVertices.
 ///

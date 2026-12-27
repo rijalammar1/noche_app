@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:nocturne/features/venue3d/math3d.dart';
+import 'package:noche/features/venue3d/math3d.dart';
 
-/// Per-vertex lighting: a soft key light plus two animated coloured point
-/// lights (stage = magenta, bar = cyan), then depth haze toward the backdrop.
+/// Per-vertex lighting: a soft key light plus two animated point lights
+/// (stage = green, bar = cool white), then depth haze toward the backdrop.
 class SceneLighting {
   static final Vec3 _keyDir = const Vec3(0.35, 0.85, 0.4).normalized();
   static const Vec3 _stagePos = Vec3(0, 5, -12);
@@ -30,9 +30,9 @@ class SceneLighting {
     final s = _point(_stagePos, p, n, 110) * _stage * 1.25;
     final b = _point(_barPos, p, n, 60) * _bar * 0.9;
     return _hazed(
-      c.r * (0.4 + key + s + b * 0.2),
-      c.g * (0.4 + key + s * 0.25 + b * 0.8),
-      c.b * (0.46 + key + s * 0.65 + b),
+      c.r * (0.38 + key + s * 0.15 + b * 0.7),
+      c.g * (0.42 + key + s * 1.0 + b * 0.9),
+      c.b * (0.42 + key + s * 0.45 + b * 0.8),
       fog,
     );
   }
@@ -43,6 +43,6 @@ class SceneLighting {
 
   static int _hazed(double r, double g, double b, double fog) {
     final inv = 1 - fog;
-    return packRgb(r * inv + 16 * fog, g * inv + 14 * fog, b * inv + 24 * fog);
+    return packRgb(r * inv + 8 * fog, g * inv + 15 * fog, b * inv + 15 * fog);
   }
 }

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/buttons.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/buttons.dart';
 
 class SectionHeader extends StatelessWidget {
   const SectionHeader({

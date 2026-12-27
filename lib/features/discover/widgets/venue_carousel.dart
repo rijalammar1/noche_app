@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/utils/transitions.dart';
-import 'package:nocturne/core/widgets/app_image.dart';
-import 'package:nocturne/core/widgets/poster_hero.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/data/models/venue.dart';
-import 'package:nocturne/features/club/club_detail_page.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/utils/transitions.dart';
+import 'package:noche/core/widgets/app_image.dart';
+import 'package:noche/core/widgets/poster_hero.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/data/models/venue.dart';
+import 'package:noche/features/club/club_detail_page.dart';
 
 class VenueCarousel extends StatefulWidget {
   const VenueCarousel({super.key, required this.catalog});

@@ -1,12 +1,12 @@
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/data/models/venue_table.dart';
-import 'package:nocturne/features/venue3d/camera_rig.dart';
-import 'package:nocturne/features/venue3d/scene_renderer.dart';
-import 'package:nocturne/features/venue3d/venue_scene.dart';
-import 'package:nocturne/features/venue3d/viewer_controller.dart';
-import 'package:nocturne/features/venue3d/viewer_overlays.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/data/models/venue_table.dart';
+import 'package:noche/features/venue3d/camera_rig.dart';
+import 'package:noche/features/venue3d/scene_renderer.dart';
+import 'package:noche/features/venue3d/venue_scene.dart';
+import 'package:noche/features/venue3d/viewer_controller.dart';
+import 'package:noche/features/venue3d/viewer_overlays.dart';
 
 /// Interactive 3D floor plan: orbit (1 finger), zoom + pan (2 fingers), tap a
 /// table or its chip to select. [controller] switches to first-person view from

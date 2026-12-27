@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:nocturne/data/booking_repository.dart';
-import 'package:nocturne/data/catalog_repository.dart';
+import 'package:noche/data/booking_repository.dart';
+import 'package:noche/data/catalog_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Hand-rolled DI: one object holding the app's long-lived services.

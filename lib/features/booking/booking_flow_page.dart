@@ -1,21 +1,21 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/app_scope.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/utils/transitions.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/availability_controller.dart';
-import 'package:nocturne/data/models/booking.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/data/models/venue.dart';
-import 'package:nocturne/features/booking/booking_draft.dart';
-import 'package:nocturne/features/booking/confirmation_page.dart';
-import 'package:nocturne/features/booking/steps/details_step.dart';
-import 'package:nocturne/features/booking/steps/floor_step.dart';
-import 'package:nocturne/features/booking/steps/preorder_step.dart';
-import 'package:nocturne/features/booking/steps/review_step.dart';
-import 'package:nocturne/features/booking/widgets/step_header.dart';
+import 'package:noche/core/app_scope.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/utils/transitions.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/availability_controller.dart';
+import 'package:noche/data/models/booking.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/data/models/venue.dart';
+import 'package:noche/features/booking/booking_draft.dart';
+import 'package:noche/features/booking/confirmation_page.dart';
+import 'package:noche/features/booking/steps/details_step.dart';
+import 'package:noche/features/booking/steps/floor_step.dart';
+import 'package:noche/features/booking/steps/preorder_step.dart';
+import 'package:noche/features/booking/steps/review_step.dart';
+import 'package:noche/features/booking/widgets/step_header.dart';
 
 void openBooking(
   BuildContext context,

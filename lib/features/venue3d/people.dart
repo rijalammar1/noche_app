@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:nocturne/features/venue3d/geometry.dart';
-import 'package:nocturne/features/venue3d/math3d.dart';
+import 'package:noche/features/venue3d/geometry.dart';
+import 'package:noche/features/venue3d/math3d.dart';
 
 const _skins = [
   Rgb(236, 196, 164),
@@ -17,17 +17,17 @@ const _hairs = [
   Rgb(30, 24, 40),
 ];
 const _shirts = [
-  Rgb(52, 48, 70),
-  Rgb(110, 60, 130),
-  Rgb(200, 70, 130),
-  Rgb(50, 130, 140),
-  Rgb(190, 150, 80),
-  Rgb(40, 40, 48),
-  Rgb(110, 110, 140),
+  Rgb(40, 52, 48),
+  Rgb(22, 150, 80),
+  Rgb(220, 232, 226),
+  Rgb(60, 70, 66),
+  Rgb(90, 110, 100),
+  Rgb(30, 38, 36),
+  Rgb(22, 227, 101),
 ];
 const _pants = [Rgb(34, 32, 44), Rgb(44, 42, 58), Rgb(58, 48, 48)];
 
-const djOutfit = Rgb(230, 80, 140);
+const djOutfit = Rgb(22, 227, 101);
 
 /// A low-poly guest made of the same boxes and cylinders as the venue.
 ///

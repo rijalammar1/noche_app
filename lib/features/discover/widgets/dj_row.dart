@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/widgets/dj_avatar.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/features/discover/dj_sheet.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/widgets/dj_avatar.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/features/discover/dj_sheet.dart';
 
 class DjRow extends StatelessWidget {
   const DjRow({super.key, required this.catalog});

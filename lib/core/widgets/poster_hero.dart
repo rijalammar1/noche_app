@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
+import 'package:noche/core/theme/app_theme.dart';
 
 /// Shared-element wrapper for posters and covers. During the flight the
 /// corner radius morphs from the rounded card to the square full-bleed header.

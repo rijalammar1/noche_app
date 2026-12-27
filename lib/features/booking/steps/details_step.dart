@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nocturne/core/theme/app_theme.dart';
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/core/widgets/widgets.dart';
-import 'package:nocturne/data/models/catalog.dart';
-import 'package:nocturne/features/booking/booking_draft.dart';
-import 'package:nocturne/features/booking/widgets/event_note.dart';
-import 'package:nocturne/features/booking/widgets/form_section.dart';
-import 'package:nocturne/features/booking/widgets/guest_stepper.dart';
-import 'package:nocturne/features/booking/widgets/name_field.dart';
+import 'package:noche/core/theme/app_theme.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/data/models/catalog.dart';
+import 'package:noche/features/booking/booking_draft.dart';
+import 'package:noche/features/booking/widgets/event_note.dart';
+import 'package:noche/features/booking/widgets/form_section.dart';
+import 'package:noche/features/booking/widgets/guest_stepper.dart';
+import 'package:noche/features/booking/widgets/name_field.dart';
 
 class DetailsStep extends StatelessWidget {
   const DetailsStep({super.key, required this.draft, required this.catalog});

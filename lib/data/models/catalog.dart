@@ -1,6 +1,6 @@
-import 'package:nocturne/core/utils/format.dart';
-import 'package:nocturne/data/models/event.dart';
-import 'package:nocturne/data/models/venue.dart';
+import 'package:noche/core/utils/format.dart';
+import 'package:noche/data/models/event.dart';
+import 'package:noche/data/models/venue.dart';
 
 class Catalog {
   Catalog({required this.clubs, required this.djs, required this.events});
