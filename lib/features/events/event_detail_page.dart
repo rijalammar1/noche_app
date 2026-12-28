@@ -7,7 +7,7 @@ import 'package:noche/core/widgets/widgets.dart';
 import 'package:noche/data/models/catalog.dart';
 import 'package:noche/data/models/event.dart';
 import 'package:noche/features/booking/booking_flow_page.dart';
-import 'package:noche/features/discover/dj_sheet.dart';
+import 'package:noche/features/discover/dj_page.dart';
 
 class EventDetailPage extends StatelessWidget {
   const EventDetailPage({super.key, required this.event, required this.catalog});
@@ -61,7 +61,7 @@ class EventDetailPage extends StatelessWidget {
               Wrap(spacing: 18, runSpacing: 16, children: [
                 for (final id in event.djIds)
                   GestureDetector(
-                    onTap: () => showDjSheet(context, catalog.dj(id), catalog),
+                    onTap: () => openDj(context, catalog.dj(id), catalog),
                     child: Column(children: [
                       DjAvatar(dj: catalog.dj(id), size: 72),
                       const SizedBox(height: 8),

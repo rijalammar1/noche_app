@@ -3,7 +3,7 @@ import 'package:noche/core/theme/app_theme.dart';
 import 'package:noche/core/widgets/dj_avatar.dart';
 import 'package:noche/core/widgets/widgets.dart';
 import 'package:noche/data/models/catalog.dart';
-import 'package:noche/features/discover/dj_sheet.dart';
+import 'package:noche/features/discover/dj_page.dart';
 
 class DjRow extends StatelessWidget {
   const DjRow({super.key, required this.catalog});
@@ -21,7 +21,7 @@ class DjRow extends StatelessWidget {
       itemBuilder: (context, i) {
         final dj = catalog.djs[i];
         return PressScale(
-          onTap: () => showDjSheet(context, dj, catalog),
+          onTap: () => openDj(context, dj, catalog),
           child: SizedBox(
             width: 80,
             child: Column(

@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:noche/core/app_scope.dart';
 import 'package:noche/core/theme/app_theme.dart';
-import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/core/widgets/layout.dart';
 import 'package:noche/data/models/catalog.dart';
 import 'package:noche/features/discover/widgets/discover_hero.dart';
 import 'package:noche/features/discover/widgets/discover_skeleton.dart';
 import 'package:noche/features/discover/widgets/dj_row.dart';
 import 'package:noche/features/discover/widgets/venue_carousel.dart';
 import 'package:noche/features/discover/widgets/week_timeline.dart';
-import 'package:noche/features/events/event_row.dart';
 
 class DiscoverPage extends StatefulWidget {
   const DiscoverPage({super.key});
+
   @override
   State<DiscoverPage> createState() => _DiscoverPageState();
 }
@@ -61,19 +61,15 @@ class _Content extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final deps = AppScope.of(context);
-    final week = catalog.events
-        .where((e) => e.id != catalog.heroEvent.id)
-        .take(5)
-        .toList();
+    final hero = catalog.heroEvent;
+    // The hero already features one night, so it is not repeated in the list.
+    final week = catalog.events.where((e) => e.id != hero.id).take(5).toList();
     return CustomScrollView(
       controller: scroll,
       physics: const BouncingScrollPhysics(),
       slivers: [
         SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: WeekTimeline(events: week, catalog: catalog),
-          ),
+          child: DiscoverHero(event: hero, catalog: catalog, scroll: scroll),
         ),
         _header(
           'This week',
@@ -84,15 +80,7 @@ class _Content extends StatelessWidget {
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              children: [
-                for (var i = 0; i < week.length; i++)
-                  Reveal(
-                    index: i,
-                    child: EventRow(event: week[i], catalog: catalog),
-                  ),
-              ],
-            ),
+            child: WeekTimeline(events: week, catalog: catalog),
           ),
         ),
         _header('Behind the decks'),
