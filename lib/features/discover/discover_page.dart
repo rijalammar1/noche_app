@@ -6,8 +6,8 @@ import 'package:noche/data/models/catalog.dart';
 import 'package:noche/features/discover/widgets/discover_hero.dart';
 import 'package:noche/features/discover/widgets/discover_skeleton.dart';
 import 'package:noche/features/discover/widgets/dj_row.dart';
+import 'package:noche/features/discover/widgets/event_carousel.dart';
 import 'package:noche/features/discover/widgets/venue_carousel.dart';
-import 'package:noche/features/discover/widgets/week_timeline.dart';
 
 class DiscoverPage extends StatefulWidget {
   const DiscoverPage({super.key});
@@ -78,10 +78,7 @@ class _Content extends StatelessWidget {
           onAction: () => deps.tab.value = 1,
         ),
         SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: WeekTimeline(events: week, catalog: catalog),
-          ),
+          child: EventCarousel(events: week, catalog: catalog),
         ),
         _header('Behind the decks'),
         SliverToBoxAdapter(child: DjRow(catalog: catalog)),

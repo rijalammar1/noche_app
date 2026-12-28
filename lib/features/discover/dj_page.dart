@@ -132,7 +132,7 @@ class _Header extends StatelessWidget {
         children: [
           AppImage(
             url: dj.imageUrl,
-            color: AppColors.accent,
+            color: dj.color,
             seed: dj.name.length * 17,
           ),
           Positioned(

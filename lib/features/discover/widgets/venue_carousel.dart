@@ -3,156 +3,82 @@ import 'package:noche/core/theme/app_theme.dart';
 import 'package:noche/core/utils/format.dart';
 import 'package:noche/core/utils/transitions.dart';
 import 'package:noche/core/widgets/app_image.dart';
+import 'package:noche/core/widgets/poster_card.dart';
 import 'package:noche/core/widgets/poster_hero.dart';
-import 'package:noche/core/widgets/widgets.dart';
+import 'package:noche/core/widgets/snap_carousel.dart';
 import 'package:noche/data/models/catalog.dart';
-import 'package:noche/data/models/venue.dart';
 import 'package:noche/features/club/club_detail_page.dart';
 
-class VenueCarousel extends StatefulWidget {
+class VenueCarousel extends StatelessWidget {
   const VenueCarousel({super.key, required this.catalog});
   final Catalog catalog;
 
   @override
-  State<VenueCarousel> createState() => _VenueCarouselState();
-}
-
-class _VenueCarouselState extends State<VenueCarousel> {
-  final _pc = PageController(viewportFraction: 0.84);
-
-  @override
-  void dispose() {
-    _pc.dispose();
-    super.dispose();
-  }
-
-  /// Distance (0..1) of page [i] from the page currently centred.
-  double _distance(int i) {
-    var page = i.toDouble();
-    if (_pc.hasClients && _pc.position.haveDimensions) {
-      page = _pc.page ?? page;
-    }
-    return (page - i).abs().clamp(0.0, 1.0).toDouble();
-  }
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SnapCarousel(
     height: 430,
-    child: PageView.builder(
-      controller: _pc,
-      physics: const BouncingScrollPhysics(),
-      itemCount: widget.catalog.clubs.length,
-      itemBuilder: (context, i) => AnimatedBuilder(
-        animation: _pc,
-        builder: (_, child) {
-          final d = _distance(i);
-          return Transform.scale(
-            scale: 1 - d * 0.07,
-            child: Opacity(opacity: 1 - d * 0.35, child: child),
-          );
-        },
-        child: _VenueCard(
-          club: widget.catalog.clubs[i],
-          catalog: widget.catalog,
-        ),
-      ),
-    ),
-  );
-}
-
-class _VenueCard extends StatelessWidget {
-  const _VenueCard({required this.club, required this.catalog});
-  final Club club;
-  final Catalog catalog;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 6),
-    child: PressScale(
-      scale: 0.98,
-      onTap: () =>
-          Navigator.of(context)
-              .push(fadeRoute(ClubDetailPage(club: club, catalog: catalog))),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: Container(
-          color: AppColors.surface,
-          child: Column(
-            children: [
-              Expanded(
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    PosterHero(
-                      tag: 'club-${club.id}',
-                      child: AppImage(
-                        url: club.imageUrl,
-                        color: club.accent,
-                        seed: club.seed,
-                      ),
-                    ),
-                    Positioned(
-                      left: 18,
-                      right: 18,
-                      bottom: 14,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            club.genre.toUpperCase(),
-                            style: AppText.label(
-                              size: 10,
-                              color: AppColors.text,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(club.name, style: AppText.display(44)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+    itemCount: catalog.clubs.length,
+    itemBuilder: (context, i) {
+      final club = catalog.clubs[i];
+      return PosterCard(
+        onTap: () =>
+            Navigator.of(context)
+                .push(fadeRoute(ClubDetailPage(club: club, catalog: catalog))),
+        poster: Stack(
+          fit: StackFit.expand,
+          children: [
+            PosterHero(
+              tag: 'club-${club.id}',
+              child: AppImage(
+                url: club.imageUrl,
+                color: club.accent,
+                seed: club.seed,
               ),
-              Padding(
-                padding: const EdgeInsets.all(18),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${club.area}, ${club.city}',
-                            style: AppText.body(weight: FontWeight.w600),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'Tables from ${moneyCompact(club.fromSpend)}',
-                            style: AppText.body(
-                              size: 12.5,
-                              color: AppColors.textDim,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(
-                      AppIcons.star,
-                      size: 16,
-                      color: AppColors.gold,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      club.rating.toStringAsFixed(1),
-                      style: AppText.body(weight: FontWeight.w600),
-                    ),
-                  ],
-                ),
+            ),
+            Positioned(
+              left: 18,
+              right: 18,
+              bottom: 14,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    club.genre.toUpperCase(),
+                    style: AppText.label(color: AppColors.text),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(club.name, style: AppText.display(44)),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ),
-    ),
+        footer: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${club.area}, ${club.city}',
+                    style: AppText.body(weight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Tables from ${moneyCompact(club.fromSpend)}',
+                    style: AppText.body(size: 12.5, color: AppColors.textDim),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(AppIcons.star, size: 16, color: AppColors.accent),
+            const SizedBox(width: 4),
+            Text(
+              club.rating.toStringAsFixed(1),
+              style: AppText.body(weight: FontWeight.w600),
+            ),
+          ],
+        ),
+      );
+    },
   );
 }

@@ -95,10 +95,12 @@ class SceneProjection {
     final visible = <Face>[], depths = <double>[];
     for (final face in scene.solids) {
       final seat = face.seatTable;
-      if (seat != null && (seats[seat] ?? 0) <= face.seatIndex!)
+      if (seat != null && (seats[seat] ?? 0) <= face.seatIndex!) {
         continue; // empty seat
-      if (face.normal.dot(frame.position - face.center) <= 0)
+      }
+      if (face.normal.dot(frame.position - face.center) <= 0) {
         continue; // back-facing
+      }
       if (!_inFront(face)) continue;
       visible.add(face);
       depths.add(frame.depth(face.center));

@@ -89,8 +89,9 @@ class SceneRenderer {
     ];
     final seatKey = seats.values.toList();
     final cached = _proj;
-    if (cached != null && _same(key, _key) && _same(seatKey, _seatKey))
+    if (cached != null && _same(key, _key) && _same(seatKey, _seatKey)) {
       return cached;
+    }
     _key = key;
     _seatKey = seatKey;
     return _proj = SceneProjection(scene, cam, size, seats: seats);
@@ -215,7 +216,7 @@ class SceneRenderer {
       0.17,
     );
     final led = proj.ledScreen, bar = proj.barScreen, dance = proj.danceScreen;
-    if (led != null)
+    if (led != null) {
       drawGlow(
         canvas,
         led,
@@ -223,7 +224,8 @@ class SceneRenderer {
         AppColors.accent,
         0.16 + 0.05 * math.sin(t * 1.7),
       );
-    if (bar != null)
+    }
+    if (bar != null) {
       drawGlow(
         canvas,
         bar,
@@ -231,7 +233,8 @@ class SceneRenderer {
         sceneCyan,
         0.10 + 0.03 * math.sin(t * 1.1),
       );
-    if (dance != null)
+    }
+    if (dance != null) {
       drawGlow(
         canvas,
         dance,
@@ -239,5 +242,6 @@ class SceneRenderer {
         AppColors.accent,
         0.09 + 0.04 * math.sin(t * 1.7),
       );
+    }
   }
 }
